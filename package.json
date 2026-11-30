@@ -23,6 +23,8 @@
     "prebuild": "npm run validate:data",
     "prebuild:live": "npm run validate:data",
     "audio:erzeugen": "python3 -I scripts/audio/erzeugen.py",
+    "bilder:erzeugen": "python -I scripts/bilder/erzeugen.py",
+    "bilder:hintergrund": "python -I scripts/bilder/hintergrund.py",
     "bilder:konvertieren": "node scripts/bilder/konvertieren.mjs",
     "bilder:pruefen": "tsx scripts/bilder/pruefen.ts"
   },

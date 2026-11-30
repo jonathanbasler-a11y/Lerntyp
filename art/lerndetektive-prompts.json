@@ -29,7 +29,7 @@
       "id": "bruecke",
       "wort": "Brücke",
       "set": "A",
-      "prompt": "a small arched stone bridge over a little stream",
+      "prompt": "a small stone bridge with one round arch, seen from the side",
       "nicht": [
         "text",
         "letters",
@@ -42,7 +42,8 @@
       "id": "buch",
       "wort": "Buch",
       "set": "A",
-      "prompt": "a closed hardcover book with a plain red cover, slightly angled",
+      "prompt": "one single closed hardcover book with a plain red cover, standing upright, slightly angled",
+      "seed": 20261129,
       "nicht": [
         "text",
         "letters",
@@ -66,7 +67,7 @@
       "id": "fahrrad",
       "wort": "Fahrrad",
       "set": "A",
-      "prompt": "a bicycle, side view",
+      "prompt": "a simple bicycle with two wheels and one saddle, colorful frame, side view",
       "nicht": [
         "text",
         "letters",
@@ -93,12 +94,16 @@
       "id": "geige",
       "wort": "Geige",
       "set": "A",
-      "prompt": "a violin with its bow lying next to it",
+      "prompt": "a violin lying diagonally, its bow lying next to it",
+      "seed": 20261128,
       "nicht": [
         "text",
         "letters",
         "numbers",
-        "person"
+        "person",
+        "two violins",
+        "book",
+        "sheet music"
       ]
     },
     {
@@ -131,24 +136,33 @@
       "id": "puppe",
       "wort": "Puppe",
       "set": "A",
-      "prompt": "a toy doll with yellow hair wearing a simple dress, standing",
+      "prompt": "a cloth rag doll toy with yellow yarn hair and button eyes, sitting",
       "nicht": [
         "text",
         "letters",
         "numbers",
-        "teddy bear"
+        "teddy bear",
+        "girl",
+        "child",
+        "person"
       ]
     },
     {
       "id": "tasse",
       "wort": "Tasse",
       "set": "A",
-      "prompt": "a cup with a handle on a small saucer",
+      "prompt": "colorful cup with a handle on a small saucer",
       "nicht": [
         "text",
         "letters",
         "numbers",
-        "mug"
+        "mug",
+        "line art",
+        "coloring page",
+        "black and white",
+        "sketch",
+        "room",
+        "interior"
       ],
       "hinweis": "Mit Untertasse, damit es nicht als „Becher“ gilt"
     },
@@ -156,23 +170,36 @@
       "id": "zitrone",
       "wort": "Zitrone",
       "set": "A",
-      "prompt": "a yellow lemon",
+      "prompt": "one single bright yellow lemon fruit, oval with pointed ends, with one green leaf",
+      "seed": 20261130,
       "nicht": [
         "text",
         "letters",
         "numbers",
-        "lemon slices"
+        "lemon slices",
+        "seamless pattern",
+        "repeating pattern",
+        "wallpaper",
+        "many",
+        "pear",
+        "mango",
+        "face"
       ]
     },
     {
       "id": "ananas",
       "wort": "Ananas",
       "set": "B",
-      "prompt": "a pineapple with green leaves",
+      "prompt": "one single whole pineapple with green leaves on top",
+      "seed": 20261129,
       "nicht": [
         "text",
         "letters",
-        "numbers"
+        "numbers",
+        "seamless pattern",
+        "repeating pattern",
+        "wallpaper",
+        "many"
       ]
     },
     {
@@ -310,24 +337,36 @@
       "id": "zahnbuerste",
       "wort": "Zahnbürste",
       "set": "B",
-      "prompt": "a toothbrush",
+      "prompt": "one single toothbrush with a blue handle and white bristles, lying horizontally",
+      "seed": 20261129,
       "nicht": [
         "text",
         "letters",
         "numbers",
-        "toothpaste tube"
+        "toothpaste tube",
+        "cup",
+        "several toothbrushes",
+        "plants",
+        "leaves",
+        "dots",
+        "two toothbrushes"
       ]
     },
     {
       "id": "biene",
       "wort": "Biene",
       "set": "C",
-      "prompt": "a honeybee with yellow and black stripes and wings",
+      "prompt": "one single cute honeybee with yellow and black stripes and wings, flying",
+      "seed": 20261130,
       "nicht": [
         "text",
         "letters",
         "numbers",
-        "flower"
+        "flower",
+        "seamless pattern",
+        "repeating pattern",
+        "wallpaper",
+        "many"
       ]
     },
     {
@@ -350,25 +389,33 @@
       "wort": "Bus",
       "set": "C",
       "prompt": "a yellow city bus, side view",
+      "seed": 20261129,
       "nicht": [
         "text",
         "letters",
         "numbers",
         "route number",
-        "people"
+        "people",
+        "buildings",
+        "city",
+        "street"
       ]
     },
     {
       "id": "ei",
       "wort": "Ei",
       "set": "C",
-      "prompt": "a single brown chicken egg",
+      "prompt": "one single plain brown chicken egg",
+      "seed": 20261129,
       "nicht": [
         "text",
         "letters",
         "numbers",
         "easter decoration",
-        "colored egg"
+        "colored egg",
+        "chicken",
+        "hen",
+        "chick"
       ],
       "hinweis": "Nicht bemalt, sonst „Osterei“"
     },
@@ -376,12 +423,17 @@
       "id": "feder",
       "wort": "Feder",
       "set": "C",
-      "prompt": "a single bird feather",
+      "prompt": "a single bird feather, diagonal",
+      "seed": 20261129,
       "nicht": [
         "text",
         "letters",
         "numbers",
-        "bird"
+        "bird",
+        "seamless pattern",
+        "repeating pattern",
+        "wallpaper",
+        "many"
       ]
     },
     {
@@ -399,13 +451,20 @@
       "id": "klavier",
       "wort": "Klavier",
       "set": "C",
-      "prompt": "an upright piano with a closed lid and visible keys",
+      "prompt": "colorful upright piano with a closed lid and visible keys",
+      "seed": 20261129,
       "nicht": [
         "text",
         "letters",
         "numbers",
         "grand piano",
-        "person"
+        "person",
+        "line art",
+        "coloring page",
+        "black and white",
+        "sketch",
+        "room",
+        "interior"
       ],
       "hinweis": "Klavier, kein Flügel"
     },
@@ -413,12 +472,16 @@
       "id": "luftballon",
       "wort": "Luftballon",
       "set": "C",
-      "prompt": "a red balloon with a string",
+      "prompt": "one single red party balloon with a string",
+      "seed": 20261129,
       "nicht": [
         "text",
         "letters",
         "numbers",
-        "many balloons"
+        "many balloons",
+        "hot air balloon",
+        "door",
+        "frame"
       ]
     },
     {
@@ -438,25 +501,37 @@
       "id": "tomate",
       "wort": "Tomate",
       "set": "C",
-      "prompt": "a red tomato",
+      "prompt": "one single round red tomato with a small green stem",
+      "seed": 20261128,
       "nicht": [
         "text",
         "letters",
         "numbers",
-        "slices"
+        "slices",
+        "seamless pattern",
+        "repeating pattern",
+        "wallpaper",
+        "many"
       ]
     },
     {
       "id": "topf",
       "wort": "Topf",
       "set": "C",
-      "prompt": "a cooking pot with a lid and two handles",
+      "prompt": "colorful cooking pot with a lid and two handles",
+      "seed": 20261130,
       "nicht": [
         "text",
         "letters",
         "numbers",
         "stove",
-        "food"
+        "food",
+        "line art",
+        "coloring page",
+        "black and white",
+        "sketch",
+        "room",
+        "interior"
       ]
     },
     {
@@ -475,36 +550,51 @@
       "id": "banane",
       "wort": "Banane",
       "set": "D",
-      "prompt": "a yellow banana",
+      "prompt": "one single yellow banana",
+      "seed": 20261129,
       "nicht": [
         "text",
         "letters",
         "numbers",
-        "bunch"
+        "bunch",
+        "seamless pattern",
+        "repeating pattern",
+        "wallpaper",
+        "many"
       ]
     },
     {
       "id": "bett",
       "wort": "Bett",
       "set": "D",
-      "prompt": "a bed with a pillow and a blanket",
+      "prompt": "one single bed with a pillow and a blanket, side view",
+      "seed": 20261129,
       "nicht": [
         "text",
         "letters",
         "numbers",
-        "person"
+        "person",
+        "room",
+        "interior",
+        "window",
+        "wall"
       ]
     },
     {
       "id": "birne",
       "wort": "Birne",
       "set": "D",
-      "prompt": "a green pear",
+      "prompt": "one single green pear with a short stem",
+      "seed": 20261128,
       "nicht": [
         "text",
         "letters",
         "numbers",
-        "light bulb"
+        "light bulb",
+        "seamless pattern",
+        "repeating pattern",
+        "wallpaper",
+        "many"
       ],
       "hinweis": "Obst, keine Glühbirne"
     },
@@ -512,24 +602,33 @@
       "id": "flasche",
       "wort": "Flasche",
       "set": "D",
-      "prompt": "an empty glass bottle",
+      "prompt": "one single empty glass bottle with a narrow neck",
+      "seed": 20261128,
       "nicht": [
         "text",
         "letters",
         "numbers",
-        "label"
+        "label",
+        "jar",
+        "lid"
       ]
     },
     {
       "id": "floete",
       "wort": "Flöte",
       "set": "D",
-      "prompt": "a recorder flute",
+      "prompt": "one single wooden recorder flute, lying diagonally",
+      "seed": 20261129,
       "nicht": [
         "text",
         "letters",
         "numbers",
-        "person"
+        "person",
+        "seamless pattern",
+        "repeating pattern",
+        "wallpaper",
+        "many",
+        "leaves"
       ],
       "hinweis": "Blockflöte: „Blockflöte“ zählt als richtig benannt"
     },
@@ -549,13 +648,17 @@
       "id": "giesskanne",
       "wort": "Gießkanne",
       "set": "D",
-      "prompt": "a green watering can",
+      "prompt": "one single green watering can with a long spout, side view",
       "nicht": [
         "text",
         "letters",
         "numbers",
         "flowers",
-        "water"
+        "water",
+        "seamless pattern",
+        "repeating pattern",
+        "wallpaper",
+        "many"
       ]
     },
     {
@@ -574,84 +677,121 @@
       "id": "gurke",
       "wort": "Gurke",
       "set": "D",
-      "prompt": "a green cucumber",
+      "prompt": "one single long dark green cucumber with small bumps, horizontal, side view",
+      "seed": 20261132,
       "nicht": [
         "text",
         "letters",
         "numbers",
         "pickle jar",
-        "slices"
+        "slices",
+        "seamless pattern",
+        "repeating pattern",
+        "wallpaper",
+        "many",
+        "zucchini",
+        "pepper",
+        "ground"
       ]
     },
     {
       "id": "hammer",
       "wort": "Hammer",
       "set": "D",
-      "prompt": "a hammer with a wooden handle",
+      "prompt": "one single claw hammer with a wooden handle and a steel head, lying diagonally",
+      "seed": 20261128,
       "nicht": [
         "text",
         "letters",
         "numbers",
-        "nails"
+        "nails",
+        "axe",
+        "mallet"
       ]
     },
     {
       "id": "hose",
       "wort": "Hose",
       "set": "D",
-      "prompt": "a pair of blue trousers lying flat",
+      "prompt": "one single pair of blue jeans trousers, front view, lying flat",
       "nicht": [
         "text",
         "letters",
         "numbers",
-        "person"
+        "person",
+        "two trousers"
       ]
     },
     {
       "id": "igel",
       "wort": "Igel",
       "set": "D",
-      "prompt": "a hedgehog, side view",
+      "prompt": "colorful hedgehog, side view",
+      "seed": 20261129,
       "nicht": [
         "text",
         "letters",
         "numbers",
-        "apples on spines"
+        "apples on spines",
+        "line art",
+        "coloring page",
+        "black and white",
+        "sketch",
+        "room",
+        "interior"
       ]
     },
     {
       "id": "kaktus",
       "wort": "Kaktus",
       "set": "D",
-      "prompt": "a green cactus in a small clay pot",
+      "prompt": "one single green cactus in a small clay pot",
+      "seed": 20261128,
       "nicht": [
         "text",
         "letters",
-        "numbers"
+        "numbers",
+        "seamless pattern",
+        "repeating pattern",
+        "wallpaper",
+        "many"
       ]
     },
     {
       "id": "katze",
       "wort": "Katze",
       "set": "D",
-      "prompt": "a sitting cat, front view",
+      "prompt": "colorful sitting cat, front view",
       "nicht": [
         "text",
         "letters",
-        "numbers"
+        "numbers",
+        "line art",
+        "coloring page",
+        "black and white",
+        "sketch",
+        "room",
+        "interior"
       ]
     },
     {
       "id": "kette",
       "wort": "Kette",
       "set": "D",
-      "prompt": "a necklace of colorful round beads",
+      "prompt": "one single necklace of colorful round beads, laid in a circle",
+      "seed": 20261129,
       "nicht": [
         "text",
         "letters",
         "numbers",
         "metal chain",
-        "anchor chain"
+        "anchor chain",
+        "seamless pattern",
+        "repeating pattern",
+        "wallpaper",
+        "many",
+        "circles",
+        "dots"
       ],
       "hinweis": "Halskette, keine Metallkette"
     },
@@ -671,11 +811,16 @@
       "id": "kreisel",
       "wort": "Kreisel",
       "set": "D",
-      "prompt": "a colorful toy spinning top",
+      "prompt": "one single classic wooden spinning top toy, cone shaped body with a short stick on top, painted in colorful rings",
+      "seed": 20261128,
       "nicht": [
         "text",
         "letters",
-        "numbers"
+        "numbers",
+        "cone",
+        "party hat",
+        "ball",
+        "stacking toy"
       ]
     },
     {
@@ -720,25 +865,36 @@
       "id": "mond",
       "wort": "Mond",
       "set": "D",
-      "prompt": "a yellow crescent moon",
+      "prompt": "a yellow crescent moon shape",
+      "seed": 20261129,
       "nicht": [
         "text",
         "letters",
         "numbers",
         "face",
-        "stars"
+        "stars",
+        "planet",
+        "earth",
+        "clouds"
       ]
     },
     {
       "id": "muetze",
       "wort": "Mütze",
       "set": "D",
-      "prompt": "a knitted winter hat with a pom-pom",
+      "prompt": "colorful knitted winter hat with a pom-pom",
+      "seed": 20261128,
       "nicht": [
         "text",
         "letters",
         "numbers",
-        "person"
+        "person",
+        "line art",
+        "coloring page",
+        "black and white",
+        "sketch",
+        "room",
+        "interior"
       ]
     },
     {
@@ -783,24 +939,33 @@
       "id": "schal",
       "wort": "Schal",
       "set": "D",
-      "prompt": "a striped knitted scarf",
+      "prompt": "one single striped knitted scarf with fringes",
+      "seed": 20261129,
       "nicht": [
         "text",
         "letters",
         "numbers",
-        "person"
+        "person",
+        "seamless pattern",
+        "repeating pattern",
+        "wallpaper",
+        "many"
       ]
     },
     {
       "id": "schiff",
       "wort": "Schiff",
       "set": "D",
-      "prompt": "a big ship with a smokestack on water, side view",
+      "prompt": "a big colorful ship with a smokestack on water, side view",
+      "seed": 20261129,
       "nicht": [
         "text",
         "letters",
         "numbers",
-        "small boat"
+        "small boat",
+        "sailing ship",
+        "sails",
+        "line art"
       ],
       "hinweis": "Großes Schiff, kein Boot"
     },
@@ -808,12 +973,16 @@
       "id": "schluessel",
       "wort": "Schlüssel",
       "set": "D",
-      "prompt": "a single house key",
+      "prompt": "one single old-fashioned metal house key, lying diagonally",
+      "seed": 20261129,
       "nicht": [
         "text",
         "letters",
         "numbers",
-        "keyring with many keys"
+        "keyring with many keys",
+        "house",
+        "building",
+        "tree"
       ]
     },
     {
@@ -831,109 +1000,154 @@
       "id": "schraube",
       "wort": "Schraube",
       "set": "D",
-      "prompt": "a metal screw",
+      "prompt": "one single metal screw with a flat head, lying diagonally",
+      "seed": 20261128,
       "nicht": [
         "text",
         "letters",
         "numbers",
-        "screwdriver"
+        "screwdriver",
+        "bolt",
+        "nut",
+        "spring"
       ]
     },
     {
       "id": "sonne",
       "wort": "Sonne",
       "set": "D",
-      "prompt": "a yellow sun with rays",
+      "prompt": "a simple yellow sun symbol, a yellow circle surrounded by short straight yellow rays",
+      "seed": 20261129,
       "nicht": [
         "text",
         "letters",
         "numbers",
-        "face"
+        "face",
+        "circle frame",
+        "flower",
+        "sunflower",
+        "mountains"
       ]
     },
     {
       "id": "spiegel",
       "wort": "Spiegel",
       "set": "D",
-      "prompt": "a round wall mirror with a wooden frame",
+      "prompt": "a round wall mirror with a wooden frame and plain shiny glass",
+      "seed": 20261128,
       "nicht": [
         "text",
         "letters",
         "numbers",
-        "reflection of a person"
+        "reflection of a person",
+        "bubbles",
+        "balls"
       ]
     },
     {
       "id": "teller",
       "wort": "Teller",
       "set": "D",
-      "prompt": "an empty white plate",
+      "prompt": "one single empty white plate, seen from slightly above",
+      "seed": 20261129,
       "nicht": [
         "text",
         "letters",
         "numbers",
         "food",
-        "cutlery"
+        "cutlery",
+        "spoon",
+        "fork",
+        "knife"
       ]
     },
     {
       "id": "trompete",
       "wort": "Trompete",
       "set": "D",
-      "prompt": "a golden trumpet",
+      "prompt": "one single shiny golden trumpet, side view, horizontal",
+      "seed": 20261132,
       "nicht": [
         "text",
         "letters",
         "numbers",
-        "person"
+        "person",
+        "horn",
+        "french horn",
+        "tuba",
+        "leaves",
+        "two instruments",
+        "seamless pattern"
       ]
     },
     {
       "id": "tuer",
       "wort": "Tür",
       "set": "D",
-      "prompt": "a closed wooden door with a door handle",
+      "prompt": "colorful closed wooden door with a door handle",
+      "seed": 20261128,
       "nicht": [
         "text",
         "letters",
         "numbers",
-        "house number"
+        "house number",
+        "line art",
+        "coloring page",
+        "black and white",
+        "sketch",
+        "room",
+        "interior"
       ]
     },
     {
       "id": "wuerfel",
       "wort": "Würfel",
       "set": "D",
-      "prompt": "a white die with black dots",
+      "prompt": "one single white dice cube with black dots, standard dice",
+      "seed": 20261128,
       "nicht": [
         "text",
         "letters",
         "numbers",
-        "two dice"
+        "two dice",
+        "spots",
+        "cow pattern"
       ]
     },
     {
       "id": "anker",
       "wort": "Anker",
       "set": "E",
-      "prompt": "a ship anchor",
+      "prompt": "colorful ship anchor",
+      "seed": 20261129,
       "nicht": [
         "text",
         "letters",
         "numbers",
         "chain",
-        "rope"
+        "rope",
+        "line art",
+        "coloring page",
+        "black and white",
+        "sketch",
+        "room",
+        "interior"
       ]
     },
     {
       "id": "apfel",
       "wort": "Apfel",
       "set": "E",
-      "prompt": "a red apple with a leaf",
+      "prompt": "one single red apple with a leaf on the stem",
+      "seed": 20261130,
       "nicht": [
         "text",
         "letters",
-        "numbers"
+        "numbers",
+        "seamless pattern",
+        "repeating pattern",
+        "wallpaper",
+        "many"
       ]
     },
     {
@@ -980,12 +1194,17 @@
       "id": "blatt",
       "wort": "Blatt",
       "set": "E",
-      "prompt": "a single green oval leaf",
+      "prompt": "one single green oval leaf with a short stem",
+      "seed": 20261129,
       "nicht": [
         "text",
         "letters",
         "numbers",
-        "maple leaf"
+        "maple leaf",
+        "seamless pattern",
+        "repeating pattern",
+        "wallpaper",
+        "many"
       ],
       "hinweis": "Allgemeines Blatt, sonst „Ahornblatt“"
     },
@@ -993,11 +1212,16 @@
       "id": "brezel",
       "wort": "Brezel",
       "set": "E",
-      "prompt": "a soft pretzel with coarse salt",
+      "prompt": "one single soft pretzel with coarse salt",
+      "seed": 20261130,
       "nicht": [
         "text",
         "letters",
-        "numbers"
+        "numbers",
+        "seamless pattern",
+        "repeating pattern",
+        "wallpaper",
+        "many"
       ],
       "hinweis": "Schwäbische Brezel, in BW vertraut"
     },
@@ -1005,13 +1229,16 @@
       "id": "brille",
       "wort": "Brille",
       "set": "E",
-      "prompt": "a pair of eyeglasses",
+      "prompt": "one single pair of round eyeglasses, front view",
+      "seed": 20261128,
       "nicht": [
         "text",
         "letters",
         "numbers",
         "sunglasses",
-        "person"
+        "person",
+        "book",
+        "two glasses"
       ],
       "hinweis": "Normale Brille, keine Sonnenbrille"
     },
@@ -1019,59 +1246,90 @@
       "id": "erdbeere",
       "wort": "Erdbeere",
       "set": "E",
-      "prompt": "a red strawberry with green leaves",
+      "prompt": "one single red strawberry with a green leafy top",
+      "seed": 20261128,
       "nicht": [
         "text",
         "letters",
-        "numbers"
+        "numbers",
+        "seamless pattern",
+        "repeating pattern",
+        "wallpaper",
+        "many"
       ]
     },
     {
       "id": "eule",
       "wort": "Eule",
       "set": "E",
-      "prompt": "an owl sitting on a branch",
+      "prompt": "colorful owl sitting on a branch",
       "nicht": [
         "text",
         "letters",
-        "numbers"
+        "numbers",
+        "line art",
+        "coloring page",
+        "black and white",
+        "sketch",
+        "room",
+        "interior"
       ]
     },
     {
       "id": "fenster",
       "wort": "Fenster",
       "set": "E",
-      "prompt": "a closed window with a white frame and four panes",
+      "prompt": "colorful closed window with a white frame and four panes",
+      "seed": 20261129,
       "nicht": [
         "text",
         "letters",
         "numbers",
         "house",
-        "curtains"
+        "curtains",
+        "line art",
+        "coloring page",
+        "black and white",
+        "sketch",
+        "room",
+        "interior"
       ]
     },
     {
       "id": "flugzeug",
       "wort": "Flugzeug",
       "set": "E",
-      "prompt": "a passenger airplane flying, side view",
+      "prompt": "colorful passenger airplane flying, side view",
       "nicht": [
         "text",
         "letters",
         "numbers",
-        "logo"
+        "logo",
+        "line art",
+        "coloring page",
+        "black and white",
+        "sketch",
+        "room",
+        "interior"
       ]
     },
     {
       "id": "geschenk",
       "wort": "Geschenk",
       "set": "E",
-      "prompt": "a gift box with a ribbon and a bow",
+      "prompt": "colorful gift box with a ribbon and a bow",
+      "seed": 20261130,
       "nicht": [
         "text",
         "letters",
         "numbers",
-        "tag text"
+        "tag text",
+        "line art",
+        "coloring page",
+        "black and white",
+        "sketch",
+        "room",
+        "interior"
       ]
     },
     {
@@ -1091,35 +1349,50 @@
       "id": "hund",
       "wort": "Hund",
       "set": "E",
-      "prompt": "a sitting dog, side view",
+      "prompt": "colorful sitting dog, side view",
       "nicht": [
         "text",
         "letters",
-        "numbers"
+        "numbers",
+        "line art",
+        "coloring page",
+        "black and white",
+        "sketch",
+        "room",
+        "interior"
       ]
     },
     {
       "id": "kamm",
       "wort": "Kamm",
       "set": "E",
-      "prompt": "a comb",
+      "prompt": "one single plastic hair comb, horizontal",
+      "seed": 20261129,
       "nicht": [
         "text",
         "letters",
         "numbers",
-        "brush"
+        "brush",
+        "seamless pattern",
+        "repeating pattern",
+        "wallpaper",
+        "many"
       ]
     },
     {
       "id": "kerze",
       "wort": "Kerze",
       "set": "E",
-      "prompt": "a lit candle",
+      "prompt": "one single white wax candle with a burning flame, standing on a small candle holder",
+      "seed": 20261131,
       "nicht": [
         "text",
         "letters",
         "numbers",
-        "candlestick with several candles"
+        "candlestick with several candles",
+        "glass",
+        "jar",
+        "lantern"
       ]
     },
     {
@@ -1137,12 +1410,19 @@
       "id": "lampe",
       "wort": "Lampe",
       "set": "E",
-      "prompt": "a table lamp with a lampshade",
+      "prompt": "colorful table lamp with a lampshade",
+      "seed": 20261129,
       "nicht": [
         "text",
         "letters",
         "numbers",
-        "desk"
+        "desk",
+        "line art",
+        "coloring page",
+        "black and white",
+        "sketch",
+        "room",
+        "interior"
       ]
     },
     {
@@ -1172,13 +1452,17 @@
       "id": "regenschirm",
       "wort": "Regenschirm",
       "set": "E",
-      "prompt": "an open red umbrella",
+      "prompt": "one single open red umbrella",
+      "seed": 20261129,
       "nicht": [
         "text",
         "letters",
         "numbers",
         "person",
-        "rain"
+        "rain",
+        "beach",
+        "palm trees",
+        "plants"
       ]
     },
     {
@@ -1197,23 +1481,34 @@
       "id": "schere",
       "wort": "Schere",
       "set": "E",
-      "prompt": "a pair of scissors",
+      "prompt": "one single pair of scissors with red handles, closed, lying diagonally",
+      "seed": 20261129,
       "nicht": [
         "text",
         "letters",
         "numbers",
-        "paper"
+        "paper",
+        "several scissors",
+        "two scissors",
+        "pliers"
       ]
     },
     {
       "id": "schildkroete",
       "wort": "Schildkröte",
       "set": "E",
-      "prompt": "a tortoise, side view",
+      "prompt": "colorful tortoise, side view",
+      "seed": 20261128,
       "nicht": [
         "text",
         "letters",
-        "numbers"
+        "numbers",
+        "line art",
+        "coloring page",
+        "black and white",
+        "sketch",
+        "room",
+        "interior"
       ]
     },
     {
@@ -1232,12 +1527,20 @@
       "id": "schultuete",
       "wort": "Schultüte",
       "set": "E",
-      "prompt": "a large colorful paper cone for the first school day (German Schultüte), decorated with stars, closed at the top with tissue paper",
+      "prompt": "one single tall paper cone with the point at the bottom, decorated with colorful stars, with a crepe paper top tied with a ribbon",
+      "seed": 20261132,
       "nicht": [
         "text",
         "letters",
         "numbers",
-        "child"
+        "child",
+        "seamless pattern",
+        "repeating pattern",
+        "wallpaper",
+        "many",
+        "party hat",
+        "several cones",
+        "trees"
       ],
       "hinweis": "SDXL kennt Schultüten kaum: genau prüfen, notfalls neu erzeugen"
     },
@@ -1245,12 +1548,17 @@
       "id": "sofa",
       "wort": "Sofa",
       "set": "E",
-      "prompt": "a sofa with cushions",
+      "prompt": "one single sofa with cushions, front view",
+      "seed": 20261128,
       "nicht": [
         "text",
         "letters",
         "numbers",
-        "person"
+        "person",
+        "room",
+        "interior",
+        "lamp",
+        "picture frames"
       ]
     },
     {
@@ -1269,25 +1577,37 @@
       "id": "saege",
       "wort": "Säge",
       "set": "E",
-      "prompt": "a hand saw with a wooden handle",
+      "prompt": "one single carpenter's hand saw, a long flat metal blade with teeth along the bottom edge and a wooden handle at one end, side view",
+      "seed": 20261134,
       "nicht": [
         "text",
         "letters",
         "numbers",
-        "wood"
+        "wood",
+        "seamless pattern",
+        "repeating pattern",
+        "wallpaper",
+        "many",
+        "tools",
+        "axe",
+        "knife"
       ]
     },
     {
       "id": "tisch",
       "wort": "Tisch",
       "set": "E",
-      "prompt": "a wooden table",
+      "prompt": "one single wooden table with four legs",
+      "seed": 20261129,
       "nicht": [
         "text",
         "letters",
         "numbers",
         "chairs",
-        "food"
+        "food",
+        "room",
+        "interior",
+        "chair"
       ]
     },
     {
@@ -1306,13 +1626,16 @@
       "id": "uhr",
       "wort": "Uhr",
       "set": "E",
-      "prompt": "a round wall clock with hands and hour marks",
+      "prompt": "a round wall clock with two hands and only plain short lines instead of numerals",
+      "seed": 20261128,
       "nicht": [
         "text",
         "letters",
         "numbers",
         "numbers",
-        "digits"
+        "digits",
+        "roman numerals",
+        "numerals"
       ],
       "hinweis": "Nur Striche, KEINE Zahlen auf dem Zifferblatt"
     },
@@ -1332,11 +1655,15 @@
       "id": "zange",
       "wort": "Zange",
       "set": "E",
-      "prompt": "a pair of pliers",
+      "prompt": "one single pair of combination pliers with red rubber handles, closed, lying diagonally",
+      "seed": 20261128,
       "nicht": [
         "text",
         "letters",
-        "numbers"
+        "numbers",
+        "several pliers",
+        "two pliers",
+        "scissors"
       ]
     },
     {
@@ -1355,59 +1682,88 @@
       "id": "gabel",
       "wort": "Gabel",
       "set": "F",
-      "prompt": "a fork",
+      "prompt": "one single metal fork, standing upright",
+      "seed": 20261129,
       "nicht": [
         "text",
         "letters",
         "numbers",
         "knife",
-        "plate"
+        "plate",
+        "abstract"
       ]
     },
     {
       "id": "hubschrauber",
       "wort": "Hubschrauber",
       "set": "F",
-      "prompt": "a helicopter, side view",
+      "prompt": "colorful helicopter, side view",
+      "seed": 20261128,
       "nicht": [
         "text",
         "letters",
-        "numbers"
+        "numbers",
+        "line art",
+        "coloring page",
+        "black and white",
+        "sketch",
+        "room",
+        "interior"
       ]
     },
     {
       "id": "kirsche",
       "wort": "Kirsche",
       "set": "F",
-      "prompt": "a pair of red cherries on one stem",
+      "prompt": "one single pair of red cherries on one stem",
+      "seed": 20261130,
       "nicht": [
         "text",
         "letters",
-        "numbers"
+        "numbers",
+        "seamless pattern",
+        "repeating pattern",
+        "wallpaper",
+        "many",
+        "branch"
       ]
     },
     {
       "id": "kuh",
       "wort": "Kuh",
       "set": "F",
-      "prompt": "a black and white cow, side view",
+      "prompt": "colorful black and white cow, side view",
+      "seed": 20261130,
       "nicht": [
         "text",
         "letters",
-        "numbers"
+        "numbers",
+        "line art",
+        "coloring page",
+        "black and white",
+        "sketch",
+        "room",
+        "interior"
       ]
     },
     {
       "id": "lineal",
       "wort": "Lineal",
       "set": "F",
-      "prompt": "a wooden ruler with tick marks",
+      "prompt": "one single plain wooden ruler with only short tick marks",
+      "seed": 20261129,
       "nicht": [
         "text",
         "letters",
         "numbers",
         "numbers",
-        "digits"
+        "digits",
+        "seamless pattern",
+        "repeating pattern",
+        "wallpaper",
+        "many",
+        "numerals",
+        "pencil"
       ],
       "hinweis": "Nur Striche, KEINE Zahlen"
     },
@@ -1415,50 +1771,70 @@
       "id": "loeffel",
       "wort": "Löffel",
       "set": "F",
-      "prompt": "a spoon",
+      "prompt": "one single metal spoon, diagonal",
+      "seed": 20261129,
       "nicht": [
         "text",
         "letters",
         "numbers",
         "fork",
-        "bowl"
+        "bowl",
+        "seamless pattern",
+        "repeating pattern",
+        "wallpaper",
+        "many"
       ]
     },
     {
       "id": "muschel",
       "wort": "Muschel",
       "set": "F",
-      "prompt": "a scallop seashell",
+      "prompt": "colorful scallop seashell",
+      "seed": 20261129,
       "nicht": [
         "text",
         "letters",
         "numbers",
-        "beach"
+        "beach",
+        "line art",
+        "coloring page",
+        "black and white",
+        "sketch",
+        "room",
+        "interior"
       ]
     },
     {
       "id": "pinsel",
       "wort": "Pinsel",
       "set": "F",
-      "prompt": "a paintbrush with a little paint on the tip",
+      "prompt": "one single paintbrush with a little red paint on the tip, diagonal",
+      "seed": 20261129,
       "nicht": [
         "text",
         "letters",
         "numbers",
-        "paint box"
+        "paint box",
+        "seamless pattern",
+        "repeating pattern",
+        "wallpaper",
+        "many"
       ]
     },
     {
       "id": "rutsche",
       "wort": "Rutsche",
       "set": "F",
-      "prompt": "a playground slide with a ladder",
+      "prompt": "a colorful playground slide with a ladder, side view",
+      "seed": 20261129,
       "nicht": [
         "text",
         "letters",
         "numbers",
         "children",
-        "swing"
+        "swing",
+        "line art",
+        "scaffolding"
       ]
     },
     {
@@ -1488,12 +1864,19 @@
       "id": "zelt",
       "wort": "Zelt",
       "set": "F",
-      "prompt": "a camping tent",
+      "prompt": "colorful camping tent",
+      "seed": 20261129,
       "nicht": [
         "text",
         "letters",
         "numbers",
-        "people"
+        "people",
+        "line art",
+        "coloring page",
+        "black and white",
+        "sketch",
+        "room",
+        "interior"
       ]
     }
   ]

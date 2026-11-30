@@ -17,3 +17,4 @@ playwright/.cache/
 
 # Bildausgabe aus ComfyUI (nur lokal)
 art/ausgabe/
+art/kandidaten/

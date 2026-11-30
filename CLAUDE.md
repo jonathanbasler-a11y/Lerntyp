@@ -31,12 +31,13 @@ Der Code richtet sich nach den Docs, nie umgekehrt. Widersprüche werden im Phas
 - `npm run lint` · `npm run validate:data` – Lint und Datenprüfung
 - `npm run build` · `npm run build:live` · `npm run check:live` – Demo-Build, Live-Build, Prüfung „kein Mock im Live-Build“
 - `npm run e2e -- --trace off` – Playwright (iPad-Viewport)
-- `npm run audio:erzeugen` · `npm run bilder:konvertieren -- art/ausgabe` · `npm run bilder:pruefen` – Medien
+- `npm run audio:erzeugen` · `npm run bilder:erzeugen -- --start 0 --anzahl 5` · `npm run bilder:hintergrund -- art/ausgabe` · `npm run bilder:konvertieren -- art/ausgabe` · `npm run bilder:pruefen` – Medien
 
 ## Bilder (game-art-pipeline-Skill)
 - Stil: `.art-style.json` (Thema `objekt`), Prompts: `art/lerndetektive-prompts.json`, Anleitung: `docs/07-bilder-erzeugen.md`.
-- **Projektkonvention statt Skill-Standardpfad:** ComfyUI-Ausgabe nach `art/ausgabe/<id>.png` (nicht eingecheckt), dann `npm run bilder:konvertieren -- art/ausgabe` → `apps/web/public/bilder/<id>.webp` (512×512), dann `npm run bilder:pruefen`.
-- Bilder ohne Buchstaben, Zahlen oder Personen; nur eigene, original erzeugte Bilder, keine Cliparts oder Fremdbilder.
+- **Modell: SDXL Base 1.0, nicht SDXL Turbo** (Einstellungen in `.art-style.json` → `erzeugung`; Grund in `docs/07-bilder-erzeugen.md`). ComfyUI mit `C:\Users\Joni\ComfyUI\venv\Scripts\python.exe main.py --lowvram` starten (GPU). Erzeugen mit `npm run bilder:erzeugen`.
+- **Projektkonvention statt Skill-Standardpfad:** ComfyUI-Ausgabe nach `art/ausgabe/<id>.png` (nicht eingecheckt), dann `npm run bilder:hintergrund -- art/ausgabe`, dann `npm run bilder:konvertieren -- art/ausgabe` → `apps/web/public/bilder/<id>.webp` (512×512), dann `npm run bilder:pruefen`.
+- Bilder ohne Buchstaben, Zahlen oder Personen. Standard: eigene, lokal erzeugte Bilder. Fremdbilder nur als Ausnahme für einzelne Items nach den Bedingungen in `docs/02-lerndetektive-experiment.md` §5.1 (freie Lizenz ohne NC/ND, Eintrag in `art/bildquellen.json`, CC BY/BY-SA erst mit sichtbarer Namensnennung in der App). Herunterladen nur nach Rückfrage beim Nutzer.
 
 ## Struktur (`docs/03-architektur.md` §3.1)
 `apps/web` (PWA), `apps/api` (Fastify), `packages/shared` (zod-Schemas), `data/` (Inhalte), `deploy/` (Docker Compose), `docs/`.

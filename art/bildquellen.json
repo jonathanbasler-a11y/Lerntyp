@@ -1,0 +1,34 @@
+{
+  "zweck": "Nachweis aller Fremdbilder der Lerndetektive (docs/02 §5.1, docs/07). Eigene, lokal erzeugte Bilder stehen hier nicht.",
+  "felder": {
+    "id": "Item-ID aus art/lerndetektive-prompts.json",
+    "quelle": "Adresse der Bildseite",
+    "urheber": "Name wie in der Quelle angegeben",
+    "lizenz": "z. B. CC0 1.0, CC BY 4.0, Pixabay-Inhaltslizenz",
+    "lizenz_url": "Adresse des Lizenztexts",
+    "aenderungen": "z. B. Hintergrund weiß, auf 512x512 skaliert",
+    "namensnennung_noetig": "true bei CC BY/BY-SA; dann erst ausliefern, wenn die App die Namensnennung zeigt"
+  },
+  "bilder": [
+    {
+      "id": "schultuete",
+      "quelle": "https://pixabay.com/de/vectors/schult%C3%BCte-schulanfang-einschulung-3605545/",
+      "urheber": "Guggenberger_El (Pixabay)",
+      "lizenz": "Pixabay-Inhaltslizenz",
+      "lizenz_url": "https://pixabay.com/de/service/license-summary/",
+      "aenderungen": "Datei schultute-3605545_1280.png, auf sichtbaren Inhalt beschnitten, mittig auf weißen Hintergrund 1024x1024 gesetzt (Höhe 85 %)",
+      "namensnennung_noetig": false,
+      "abgerufen": "2026-11-30"
+    },
+    {
+      "id": "zange",
+      "quelle": "https://pixabay.com/de/vectors/metall-zange-werkzeug-1295566/",
+      "urheber": "OpenClipart-Vectors (Pixabay)",
+      "lizenz": "Pixabay-Inhaltslizenz",
+      "lizenz_url": "https://pixabay.com/de/service/license-summary/",
+      "aenderungen": "Datei metal-1295566_1280.png, auf sichtbaren Inhalt beschnitten, mittig auf weißen Hintergrund 1024x1024 gesetzt (Breite 80 %)",
+      "namensnennung_noetig": false,
+      "abgerufen": "2026-11-30"
+    }
+  ]
+}
