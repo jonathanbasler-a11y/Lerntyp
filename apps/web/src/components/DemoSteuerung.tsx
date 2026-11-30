@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { PHASEN_FOLGE, PHASEN_STUNDE } from '@lerntyp/shared';
 import type { ApiClient } from '../api/client';
+import { nochPlatzhalter } from '../lerndetektive/daten';
 import { useStand } from '../lerndetektive/hooks';
 import { t, type TextKey } from '../text';
 
@@ -58,9 +59,11 @@ export function DemoSteuerung({ client, onLehrkraft, onStart }: { client: ApiCli
         <span className="demo-steuerung-phase" data-testid="demo-phase">
           {phaseLabel(stand.freigabe)}
         </span>
-        <span className="demo-steuerung-hinweis" data-testid="demo-platzhalter-hinweis">
-          {t('demo.steuerung.platzhalter')}
-        </span>
+        {nochPlatzhalter && (
+          <span className="demo-steuerung-hinweis" data-testid="demo-platzhalter-hinweis">
+            {t('demo.steuerung.platzhalter')}
+          </span>
+        )}
       </div>
       <div className="demo-knoepfe">
         {naechste && (

@@ -13,9 +13,9 @@ test('Lernbühne in der Bedingung „bild“ zeigt keinen sichtbaren Text', asyn
   await page.getByTestId('lernen-los').click();
   const buehne = page.locator('[data-testid="schritt-lernen"][data-bedingung="bild"]');
   await expect(buehne).toBeVisible({ timeout: 40_000 });
-  await expect(buehne.getByTestId('platzhalter-bild')).toBeVisible();
+  // echtes Bild, sobald es in bilder.json steht, sonst der Platzhalter
+  await expect(buehne.locator('[data-testid="echtes-bild"], [data-testid="platzhalter-bild"]')).toBeVisible();
   expect(await buehne.evaluate((el) => (el as HTMLElement).innerText)).toBe('');
-  await expect(page.getByTestId('demo-steuerung')).toContainText('Bilder sind Platzhalter');
 });
 
 test('Demo-Leiste verdeckt bei 390×667 die Test-Knöpfe nicht', async ({ page }) => {

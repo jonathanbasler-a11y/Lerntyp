@@ -21,3 +21,6 @@ export function itemFuer(id: string): Item {
 
 /** Items mit echtem Bild (data/lerndetektive/bilder.json, erzeugt von `npm run bilder:pruefen`); alle anderen zeigen den Platzhalter. */
 export const echteBilder: ReadonlySet<string> = new Set(bilderRoh.vorhanden);
+
+/** true, solange mindestens ein Item noch kein echtes Bild hat (dann zeigt die Demo-Leiste den Platzhalter-Hinweis). */
+export const nochPlatzhalter: boolean = daten.items.some((i) => !echteBilder.has(i.id));

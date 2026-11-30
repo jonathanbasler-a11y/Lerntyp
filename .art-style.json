@@ -1,7 +1,17 @@
 {
-  "style_suffix": ", simple flat children's book illustration, single object, centered, isolated on plain white background, soft friendly colours, clear dark outlines, no text, no letters, no numbers",
+  "style_suffix": ", one single object, isolated on a pure white background, centered with white space around it, flat bright colors, thick dark outlines, simple clean shapes",
+  "prompt_vorlage": "children's picture book illustration of {prompt}, one single object, isolated on a pure white background, centered with white space around it, flat bright colors, thick dark outlines, simple clean shapes",
+  "negativ_basis": "text, letters, numbers, writing, sticker, border, grey background, colored background, shadow, cable, plug, landscape, scenery, multiple objects, people, watermark, signature, photo, 3d render, realistic",
   "themes": {
-    "objekt": "one everyday object for 9-10 year old children, prototypical and instantly recognizable, square composition, object fills about 70 percent of the frame"
+    "objekt": "one everyday object for 9-10 year old children, prototypical and instantly recognizable"
+  },
+  "erzeugung": {
+    "modell": "sd_xl_base_1.0.safetensors",
+    "steps": 25,
+    "cfg": 6.0,
+    "sampler": "dpmpp_2m",
+    "scheduler": "karras",
+    "hinweis": "SDXL Base statt SDXL Turbo: Turbo (cfg 1.0) ignoriert den negativen Prompt und folgt dem Motiv kaum (Test 2026-11-27: Brücke als Landschaft, Fahrrad als Tandem). Base braucht ca. 10 s pro Bild auf der GPU."
   },
   "projekt": {
     "ausgabe": "art/ausgabe/<id>.png",

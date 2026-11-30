@@ -90,7 +90,14 @@ Antwortformat: drei Bildkarten.
   - Wortfrequenz im Kinderwortschatz (z. B. childLex; *Quelle zu verifizieren, R0*)
   - Bildhaftigkeit
   - **Benennungs-Übereinstimmung** (Kinder nennen das Bild eindeutig gleich, z. B. nicht *Tasse/Becher*)
-- **Bilder:** eigene, einheitliche, schlichte Illustrationen (keine Fremd-Cliparts, keine Fotos von Marken). Die Benennungs-Übereinstimmung wird in R1 mit 10–15 Kindern geprüft. Items unter 80 % Übereinstimmung werden ersetzt.
+- **Bilder:** einheitliche, schlichte Illustrationen, keine Fotos von Marken. Standard sind **eigene, lokal erzeugte Bilder** ([07](07-bilder-erzeugen.md)). Gelingt ein Item damit nicht, ist für dieses Item ein **Fremdbild** erlaubt, wenn alle Bedingungen erfüllt sind:
+  - *Lizenz:* CC0/gemeinfrei, CC BY oder CC BY-SA, oder eine Lizenz, die Nutzung und Bearbeitung ohne Namensnennung erlaubt (z. B. Pixabay-Inhaltslizenz). **Nicht** erlaubt: NC (nicht kommerziell), ND (keine Bearbeitung), unklare Lizenz, Bilder aus Suchmaschinen ohne Lizenzangabe.
+  - *Namensnennung:* Bilder mit Pflicht zur Namensnennung (CC BY, CC BY-SA) werden erst ausgeliefert, wenn die Namensnennung in der App sichtbar ist (Text ohne externe Links). Ob diese Form genügt: *zu verifizieren (R0)*.
+  - *Inhalt und Stil:* dieselben Regeln wie für eigene Bilder (ein Gegenstand, keine Schrift, keine Personen, keine Marken); das Bild passt sichtbar zum Stil der übrigen.
+  - *Auslieferung:* lokal im Repo wie alle Bilder, keine Anfrage an fremde Hosts zur Laufzeit.
+  - *Nachweis:* Jedes Fremdbild steht mit Quelle, Urheber, Lizenz und Änderungen in `art/bildquellen.json`.
+
+  Die Benennungs-Übereinstimmung wird in R1 mit 10–15 Kindern geprüft. Items unter 80 % Übereinstimmung werden ersetzt.
 - **Audio:** vorproduzierte Audiodateien, einmalig erzeugt mit der Offline-Sprachsynthese **Piper**, Stimme `de_DE-thorsten-high` (eine männliche Stimme, neutral, Normlautstärke −16 LUFS). Keine Sprachausgabe zur Laufzeit, keine Anfrage an fremde Dienste. Eine einzige synthetische Stimme standardisiert Aussprache und Tempo für alle Wörter. Erzeugung: `npm run audio:erzeugen` (Skript `scripts/audio/erzeugen.py`, Liste in `data/audio/manifest.json`).
   - *Lizenz:* Der Thorsten-Datensatz steht unter CC0. Das Modell wurde aus Pipers englischer Stimme „lessac“ feinjustiert; deren Datensatz-Lizenz ist für eine spätere kommerzielle Nutzung *zu verifizieren (R0)*.
   - *Verständlichkeit* der synthetischen Stimme für Kinder (auch DaZ) wird in R1 geprüft ([05](05-forschungsplan.md) L6).
