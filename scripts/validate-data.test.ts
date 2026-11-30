@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
@@ -28,13 +28,16 @@ describe('validate-data', () => {
 
 describe('validate-data: Audio und Bilder', () => {
   let tmp = '';
-  /** Kopiert /data und die Audiodateien in ein Wegwerf-Repo (data/ + apps/web/public/audio). */
+  /** Kopiert /data, Audio- und Bilddateien in ein Wegwerf-Repo (data/ + apps/web/public/audio + bilder). */
   const kopie = (): { data: string; audio: string; bilder: string } => {
     tmp = mkdtempSync(join(tmpdir(), 'validate-'));
     cpSync(resolve(root, 'data'), join(tmp, 'data'), { recursive: true });
     const pub = join(tmp, 'apps/web/public');
     mkdirSync(pub, { recursive: true });
     cpSync(resolve(root, 'apps/web/public/audio'), join(pub, 'audio'), { recursive: true });
+    if (existsSync(resolve(root, 'apps/web/public/bilder'))) {
+      cpSync(resolve(root, 'apps/web/public/bilder'), join(pub, 'bilder'), { recursive: true });
+    }
     return { data: join(tmp, 'data'), audio: join(pub, 'audio'), bilder: join(pub, 'bilder') };
   };
   afterEach(() => tmp && rmSync(tmp, { recursive: true, force: true }));
@@ -78,6 +81,7 @@ describe('validate-data: Audio und Bilder', () => {
   });
   it('bilder.json: gelistetes Bild ohne Datei ist ein Fehler, mit Datei nicht', () => {
     const k = kopie();
+    rmSync(join(k.bilder, 'kette.webp'), { force: true });
     writeFileSync(join(k.data, 'lerndetektive/bilder.json'), JSON.stringify({ vorhanden: ['kette', 'gibtesnicht'] }));
     let fehler = validateDataDir(k.data).join('\n');
     expect(fehler).toMatch(/Bild fehlt: apps\/web\/public\/bilder\/kette\.webp/);
