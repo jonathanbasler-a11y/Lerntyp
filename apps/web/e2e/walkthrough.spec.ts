@@ -241,7 +241,7 @@ test.describe('Audio und Bilder', () => {
     await expect(page.getByTestId('benennen-fortschritt')).toHaveText('Bild 1 von 120');
     const buehne = page.locator('.benennen-buehne');
     const id = await buehne.getAttribute('data-item');
-    await expect(page.getByTestId('platzhalter-bild')).toBeVisible(); // noch keine echten Bilder
+    await expect(buehne.locator('[data-testid="echtes-bild"], [data-testid="platzhalter-bild"]')).toBeVisible();
     await expect(page.getByTestId('benennen-wort')).toBeHidden();
     await expect(page.getByTestId('benennen-wort')).toHaveText('');
     await page.getByTestId('benennen-wort-zeigen').click();
