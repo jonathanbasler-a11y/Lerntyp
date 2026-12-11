@@ -52,10 +52,16 @@ export const VorlesenSchema = z.array(z.object({ key: z.string().min(1), datei: 
 /** data/lerndetektive/bilder.json: Items mit echtem Bild (scripts/bilder/pruefen.ts). */
 export const BilderSchema = z.object({ vorhanden: z.array(z.string().regex(/^[a-z0-9_]+$/)) }).strict();
 
+/** data/aliasse/symbole.json: Tiersymbol je Alias-Tier (Lernausweis). */
+export const AliasSymboleSchema = z
+  .object({ hinweis: z.string().optional(), symbole: z.record(z.string().regex(/^[A-ZÄÖÜ][a-zäöüß]+$/), z.string().min(1).max(16)) })
+  .strict();
+
 const FILES = [
   { rel: 'texte/de.json', schema: TexteSchema },
   { rel: 'demo/aliasse.json', schema: DemoSchema },
   { rel: 'aliasse/tiere.json', schema: AliasWortlisteSchema },
+  { rel: 'aliasse/symbole.json', schema: AliasSymboleSchema },
   { rel: 'lerndetektive/experiment.json', schema: LerndetektiveDatenSchema },
   { rel: 'lerndetektive/platzhalter.json', schema: PlatzhalterSchema },
   { rel: 'demo/simulation.json', schema: SimulationSchema },
@@ -196,6 +202,11 @@ function kreuzpruefung(dataDir: string): string[] {
   if (sim.success && demo.success) {
     const echte = new Set(demo.data.aliasse.map((a) => a.alias));
     for (const a of sim.data.kinder) if (echte.has(a)) fehler.push(`demo/simulation.json: Alias „${a}“ kommt auch in demo/aliasse.json vor`);
+  }
+  const tiere = AliasWortlisteSchema.safeParse(lies(dataDir, 'aliasse/tiere.json'));
+  const symbole = AliasSymboleSchema.safeParse(lies(dataDir, 'aliasse/symbole.json'));
+  if (tiere.success && symbole.success) {
+    for (const tier of tiere.data.tiere) if (!symbole.data.symbole[tier]) fehler.push(`aliasse/symbole.json: Symbol für „${tier}“ fehlt`);
   }
   const texte = TexteSchema.safeParse(lies(dataDir, 'texte/de.json'));
   if (texte.success) {

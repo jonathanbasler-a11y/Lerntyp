@@ -36,6 +36,11 @@ LIZENZ = "Datensatz CC0 (Thorsten-Voice); Basismodell en_US-lessac – Lizenz zu
 # Nur Texte, die ein Kind liest (keine Knopfbeschriftungen, keine Lehrkraft-Texte, keine Platzhalter wie {n}).
 UI_SCHLUESSEL = [
     "start.titel",
+    # Live-Beitritt (P3)
+    "beitritt.titel",
+    "beitritt.text",
+    "beitritt.fehler",
+    "beitritt.netz",
     "start.untertitel",
     "lernausweis.titel",
     "lernausweis.hinweis",

@@ -13,6 +13,8 @@ export default defineConfig({
   base,
   define: { __DEMO__: JSON.stringify(demo) },
   resolve: { alias: { '@data': resolve(import.meta.dirname, '../../data') } },
+  // Nur für die Live-E2E-Tests: `/api` wie im Betrieb (Caddy) auf die lokale API weiterleiten.
+  preview: process.env.E2E_API_PROXY ? { proxy: { '/api': process.env.E2E_API_PROXY } } : {},
   build: { outDir: process.env.OUT_DIR ?? 'dist', emptyOutDir: true },
   plugins: [
     react(),

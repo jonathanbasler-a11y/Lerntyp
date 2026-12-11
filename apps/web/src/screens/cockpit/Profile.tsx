@@ -1,4 +1,4 @@
-import { PROFIL_STATIONEN, VERHALTEN, indikatoren, type EventEnvelope } from '@lerntyp/shared';
+import { PROFIL_STATIONEN, VERHALTEN, indikatoren, type EventEnvelope, type Indikatoren } from '@lerntyp/shared';
 import { ProfilInhalt } from '../../components/ProfilInhalt';
 import type { Klasse } from '../../lerndetektive/hooks';
 import { kartenDaten } from '../../parcours/daten';
@@ -7,7 +7,11 @@ import { fuelle, t, type TextKey } from '../../text';
 
 /** Indikatoren eines Kindes in Worten (01 §7.5): nur beobachtetes Verhalten im Parcours, nie Ergebnisse der Lerndetektive. */
 export function indikatorZeilen(ereignisse: readonly EventEnvelope[]): { verhalten: string; text: string; wo: string | null }[] {
-  const ind = indikatoren(ereignisse);
+  return indikatorZeilenAus(indikatoren(ereignisse));
+}
+
+/** Wie `indikatorZeilen`, aber aus bereits berechneten Indikatoren (Live-Modus: kommen vom Server). */
+export function indikatorZeilenAus(ind: Omit<Indikatoren, '_begruendungen' | '_arten'>): { verhalten: string; text: string; wo: string | null }[] {
   return VERHALTEN.flatMap((v) => {
     const stationen = PROFIL_STATIONEN.filter((s) => ind[v][s]);
     if (stationen.length === 0) return [];

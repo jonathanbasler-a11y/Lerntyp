@@ -5,10 +5,9 @@ import type { Klasse } from '../../lerndetektive/hooks';
 import { kindStatus } from '../../lerndetektive/status';
 import { daten } from '../../lerndetektive/daten';
 import { t, type TextKey } from '../../text';
+import { Leitfaden } from './Leitfaden';
 
 /** Phasen freigeben und Live-Status je Alias (nur Phase und Hilfe/Pause, keine Ergebnisse). */
-const LEITFADEN_SCHRITTE = [1, 2, 3, 4, 5] as const;
-
 export function Steuerung({ client, klasse }: { client: ApiClient; klasse: Klasse }) {
   const { stand } = klasse;
   const phasen: readonly string[] = stand.stunde === 'haupt' ? PHASEN_STUNDE : PHASEN_FOLGE;
@@ -41,17 +40,7 @@ export function Steuerung({ client, klasse }: { client: ApiClient; klasse: Klass
         )}
       </div>
 
-      {/* Gesprächsleitfaden nur auf dem Lehrkraftgerät, nie am Beamer: Kinder sollen das erwartete Ergebnis nicht vorher lesen (02 §7.2). */}
-      <details className="leitfaden" open={stand.freigabe === 'ergebnis' || stand.freigabe === 'vergleich'} data-testid="leitfaden">
-        <summary>{t('leitfaden.titel')}</summary>
-        <ol>
-          {LEITFADEN_SCHRITTE.map((n) => (
-            <li key={n}>
-              <strong>{t(`leitfaden.${n}.titel` as TextKey)}</strong> {t(`leitfaden.${n}.text` as TextKey)}
-            </li>
-          ))}
-        </ol>
-      </details>
+      <Leitfaden offen={stand.freigabe === 'ergebnis' || stand.freigabe === 'vergleich'} />
 
       <h2>{t('cockpit.kinder')}</h2>
       <ul className="liste" data-testid="live-liste">

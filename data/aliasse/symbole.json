@@ -1,0 +1,10 @@
+{
+  "hinweis": "Tiersymbol je Alias-Tier für den Lernausweis (Druck und Bildschirm). Schlüssel = Tiername aus tiere.json.",
+  "symbole": {
+    "Fuchs": "🦊", "Igel": "🦔", "Eule": "🦉", "Hase": "🐰", "Otter": "🦦", "Dachs": "🦡", "Biber": "🦫", "Reh": "🦌",
+    "Luchs": "🐈", "Falke": "🦅", "Specht": "🐦", "Marder": "🐾", "Wiesel": "🐾", "Maulwurf": "🐾", "Frosch": "🐸", "Molch": "🦎",
+    "Hirsch": "🦌", "Bussard": "🦅", "Uhu": "🦉", "Spatz": "🐦", "Meise": "🐤", "Rabe": "🐦", "Storch": "🐦", "Kranich": "🐦",
+    "Schwan": "🦢", "Delfin": "🐬", "Seehund": "🦭", "Pinguin": "🐧", "Panda": "🐼", "Koala": "🐨", "Lama": "🦙", "Zebra": "🦓",
+    "Giraffe": "🦒", "Elch": "🦌", "Wolf": "🐺", "Bär": "🐻", "Adler": "🦅", "Kolibri": "🐦", "Papagei": "🦜", "Gecko": "🦎"
+  }
+}

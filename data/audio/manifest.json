@@ -903,6 +903,34 @@
     "lizenz": "Datensatz CC0 (Thorsten-Voice); Basismodell en_US-lessac – Lizenz zu verifizieren (R0)"
   },
   {
+    "datei": "ui-beitritt-titel.mp3",
+    "text": "Zur Stunde kommen",
+    "sha256": "890e606e162fdc79f03ef2eff474d6383682c1c7094b940342bbe9f0121d250d",
+    "stimme": "de_DE-thorsten-high (Piper)",
+    "lizenz": "Datensatz CC0 (Thorsten-Voice); Basismodell en_US-lessac – Lizenz zu verifizieren (R0)"
+  },
+  {
+    "datei": "ui-beitritt-text.mp3",
+    "text": "Gib den Code von der Tafel und deinen Alias ein.",
+    "sha256": "5cff582e8d8f53bfde0fab251473ff7952badeeeca6084a57268e32545d52ebd",
+    "stimme": "de_DE-thorsten-high (Piper)",
+    "lizenz": "Datensatz CC0 (Thorsten-Voice); Basismodell en_US-lessac – Lizenz zu verifizieren (R0)"
+  },
+  {
+    "datei": "ui-beitritt-fehler.mp3",
+    "text": "Das hat nicht geklappt. Schau noch einmal nach Code und Alias.",
+    "sha256": "b2a6d3fbc9f31af9d211ab64f2e8bff9965e0110f6e58f0d08d5aa44b06b6769",
+    "stimme": "de_DE-thorsten-high (Piper)",
+    "lizenz": "Datensatz CC0 (Thorsten-Voice); Basismodell en_US-lessac – Lizenz zu verifizieren (R0)"
+  },
+  {
+    "datei": "ui-beitritt-netz.mp3",
+    "text": "Es gibt gerade keine Verbindung. Versuch es gleich noch einmal.",
+    "sha256": "79917c4059ead91e6622cd2d8d1a1b8dadb832f5d005ba3718f9b049de3bf295",
+    "stimme": "de_DE-thorsten-high (Piper)",
+    "lizenz": "Datensatz CC0 (Thorsten-Voice); Basismodell en_US-lessac – Lizenz zu verifizieren (R0)"
+  },
+  {
     "datei": "ui-start-untertitel.mp3",
     "text": "Wir finden gemeinsam heraus, wie du lernst.",
     "sha256": "1cf3666d45c2ede0b042e3944d8d2e6d5b0290dd2e14f16d2183d462755aaf09",

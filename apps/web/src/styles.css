@@ -335,3 +335,27 @@ img.platzhalter { border-radius: 24px; background: #fff; }
   .druck-blatt { border: 0; border-radius: 0; padding: 0; font-size: 14pt; }
   .profil-karte, .profil-superkraft { background: #fff; border: 1px solid #000; border-left-width: 6px; break-inside: avoid; }
 }
+
+/* Live-Modus: Beitritt, Anmeldung, Lernausweise */
+.formular { width: 100%; max-width: 420px; align-items: stretch; text-align: left; }
+.feld { display: flex; flex-direction: column; gap: 6px; font-weight: 700; }
+.feld input { font: inherit; font-weight: 400; min-height: 52px; padding: 8px 14px; border: 3px solid var(--line); border-radius: var(--radius); background: #fff; color: var(--ink); }
+.feld input:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+.fehler { color: #8a2d1c; }
+.scanner { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; }
+.scanner-video { width: 100%; max-width: 480px; border-radius: var(--radius); background: #000; }
+.einwilligung { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; }
+.einwilligung input { width: 24px; height: 24px; }
+.ausweise { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px; }
+.ausweis { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px; background: #fff; border: 2px dashed var(--ink-soft); border-radius: 12px; break-inside: avoid; text-align: center; }
+.ausweis-symbol { font-size: 2.4rem; line-height: 1; }
+.ausweis-alias { font-size: 1.3rem; }
+.ausweis-code { font-size: 0.85rem; }
+.ausweis-hinweis { font-size: 0.8rem; color: var(--ink-soft); }
+.druck-ausweise { max-width: 900px; }
+
+@media print {
+  .ausweise { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .ausweis { border: 1px dashed #000; }
+  .ausweis-hinweis { color: #000; }
+}

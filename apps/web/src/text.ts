@@ -11,3 +11,8 @@ export function t(key: TextKey): string {
 export function fuelle(text: string, werte: Readonly<Record<string, string | number>>): string {
   return text.replace(/\{(\w+)\}/g, (m, name: string) => (name in werte ? String(werte[name]) : m));
 }
+
+/** Prüft, ob es zu einem dynamisch gebildeten Schlüssel einen Text gibt (z. B. Statuswörter, die der Server liefert). */
+export function hatText(key: string): key is TextKey {
+  return Object.hasOwn(de, key);
+}
