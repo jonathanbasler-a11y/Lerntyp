@@ -21,6 +21,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -114,7 +115,8 @@ def daten_texte() -> list[dict]:
 
     Schlüssel (auch in apps/web und scripts/validate-data.ts):
     `<aufgabe>.hinweis1|hinweis2|fehler`, `<station>.muster`, `karte.<id>`, `fallback`,
-    `superkraft.<strategie>`, `tipp.<strategie>`, `sk_frage.<strategie>`.
+    `superkraft.<strategie>`, `tipp.<strategie>`, `sk_frage.<strategie>`,
+    `pruefen.ziel_anders.1|2|3` (Satzteile), `zahl.0` … `zahl.5`.
     """
     de = lies_json(DATEN / "texte" / "de.json")
     karten = lies_json(DATEN / "profil" / "karten.json")
@@ -137,6 +139,14 @@ def daten_texte() -> list[dict]:
         add(f"sk_frage.{s}", de["kind.superkraft.frage_profil"].replace("{name}", de[f"strategie.{s}"]))
     for s, text in karten["tipps"].items():
         add(f"tipp.{s}", text)
+    # Prüfen-Satz „Du hast {n} geschafft, du hattest {ziel} geplant.“ aus Bausteinen (Teile um die Platzhalter + Zahlwörter 0–5)
+    teile = [x.strip() for x in re.split(r"\{[a-z]+\}", de["parcours.pruefen.ziel_anders"])]
+    if len(teile) != 3:
+        sys.exit("parcours.pruefen.ziel_anders: erwartet zwei Platzhalter ({n}, {ziel}) und drei Satzteile")
+    for i, teil in enumerate(teile, 1):
+        add(f"pruefen.ziel_anders.{i}", teil)
+    for n in range(6):
+        add(f"zahl.{n}", de[f"parcours.zahl.{n}"])
     return out
 
 

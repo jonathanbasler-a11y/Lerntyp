@@ -1254,8 +1254,8 @@
   },
   {
     "datei": "ui-parcours-s2-bloecke.mp3",
-    "text": "Tippe die Blöcke in deiner Reihenfolge an.",
-    "sha256": "7757baec23ecd3e21c03475ff041d5a869ae41f96bdea35f9e93733b64a4d137",
+    "text": "Tippe die Blöcke an oder ziehe sie in dein Baufeld.",
+    "sha256": "99ff2edb010ddd0373291fb12c117b84d9eca344a3f0a385f75c89b7bb063422",
     "stimme": "de_DE-thorsten-high (Piper)",
     "lizenz": "Datensatz CC0 (Thorsten-Voice); Basismodell en_US-lessac – Lizenz zu verifizieren (R0)"
   },
@@ -1970,6 +1970,69 @@
     "datei": "pc-tipp-beispiele.mp3",
     "text": "Such dir zu Hause erst ein fertiges Beispiel im Heft und mach dann eine ähnliche Aufgabe.",
     "sha256": "eb39f1eedbe53a2889f1959a77e49ed7792e85c5c9773c46f2059c1f53896683",
+    "stimme": "de_DE-thorsten-high (Piper)",
+    "lizenz": "Datensatz CC0 (Thorsten-Voice); Basismodell en_US-lessac – Lizenz zu verifizieren (R0)"
+  },
+  {
+    "datei": "pc-pruefen-ziel-anders-1.mp3",
+    "text": "Du hast",
+    "sha256": "d30ed708df9e419ae6ee63f3ebbdf005cf5a8e017e046d40fcbe783b3a1c96e8",
+    "stimme": "de_DE-thorsten-high (Piper)",
+    "lizenz": "Datensatz CC0 (Thorsten-Voice); Basismodell en_US-lessac – Lizenz zu verifizieren (R0)"
+  },
+  {
+    "datei": "pc-pruefen-ziel-anders-2.mp3",
+    "text": "geschafft, du hattest",
+    "sha256": "b711b4c8629b52a94992bf71db5221b2eb8681066bd9fb520ab7fbb2c81932d0",
+    "stimme": "de_DE-thorsten-high (Piper)",
+    "lizenz": "Datensatz CC0 (Thorsten-Voice); Basismodell en_US-lessac – Lizenz zu verifizieren (R0)"
+  },
+  {
+    "datei": "pc-pruefen-ziel-anders-3.mp3",
+    "text": "geplant.",
+    "sha256": "522b5646027e5939219e3248b39e85baa98ca2eb6ed2e445bcfbf626a12df572",
+    "stimme": "de_DE-thorsten-high (Piper)",
+    "lizenz": "Datensatz CC0 (Thorsten-Voice); Basismodell en_US-lessac – Lizenz zu verifizieren (R0)"
+  },
+  {
+    "datei": "pc-zahl-0.mp3",
+    "text": "null",
+    "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "stimme": "de_DE-thorsten-high (Piper)",
+    "lizenz": "Datensatz CC0 (Thorsten-Voice); Basismodell en_US-lessac – Lizenz zu verifizieren (R0)"
+  },
+  {
+    "datei": "pc-zahl-1.mp3",
+    "text": "eins",
+    "sha256": "bfd6b995588ec54ce16871bc82a7ac86dd43a2c22309ea68e479a50043683937",
+    "stimme": "de_DE-thorsten-high (Piper)",
+    "lizenz": "Datensatz CC0 (Thorsten-Voice); Basismodell en_US-lessac – Lizenz zu verifizieren (R0)"
+  },
+  {
+    "datei": "pc-zahl-2.mp3",
+    "text": "zwei",
+    "sha256": "9dbe3cfc5af797f3516eb7c92f37fe507b83c13017aa9ddb57b9afe25a75a3a6",
+    "stimme": "de_DE-thorsten-high (Piper)",
+    "lizenz": "Datensatz CC0 (Thorsten-Voice); Basismodell en_US-lessac – Lizenz zu verifizieren (R0)"
+  },
+  {
+    "datei": "pc-zahl-3.mp3",
+    "text": "drei",
+    "sha256": "6b70e2d592dd17196b7940574ee89f31c354435338179245457ad54064ba7f77",
+    "stimme": "de_DE-thorsten-high (Piper)",
+    "lizenz": "Datensatz CC0 (Thorsten-Voice); Basismodell en_US-lessac – Lizenz zu verifizieren (R0)"
+  },
+  {
+    "datei": "pc-zahl-4.mp3",
+    "text": "vier",
+    "sha256": "6b8baccb2f21e7cc3496c963c276d3ecab2562cf5c7cb1cc1ce525139f9a8d38",
+    "stimme": "de_DE-thorsten-high (Piper)",
+    "lizenz": "Datensatz CC0 (Thorsten-Voice); Basismodell en_US-lessac – Lizenz zu verifizieren (R0)"
+  },
+  {
+    "datei": "pc-zahl-5.mp3",
+    "text": "fünf",
+    "sha256": "d26898598758e7790be4ffa1f10179bf92b7768bf9b909e51c4cfb8d9e699cda",
     "stimme": "de_DE-thorsten-high (Piper)",
     "lizenz": "Datensatz CC0 (Thorsten-Voice); Basismodell en_US-lessac – Lizenz zu verifizieren (R0)"
   }

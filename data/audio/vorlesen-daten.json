@@ -334,5 +334,41 @@
   {
     "key": "tipp.beispiele",
     "datei": "pc-tipp-beispiele.mp3"
+  },
+  {
+    "key": "pruefen.ziel_anders.1",
+    "datei": "pc-pruefen-ziel-anders-1.mp3"
+  },
+  {
+    "key": "pruefen.ziel_anders.2",
+    "datei": "pc-pruefen-ziel-anders-2.mp3"
+  },
+  {
+    "key": "pruefen.ziel_anders.3",
+    "datei": "pc-pruefen-ziel-anders-3.mp3"
+  },
+  {
+    "key": "zahl.0",
+    "datei": "pc-zahl-0.mp3"
+  },
+  {
+    "key": "zahl.1",
+    "datei": "pc-zahl-1.mp3"
+  },
+  {
+    "key": "zahl.2",
+    "datei": "pc-zahl-2.mp3"
+  },
+  {
+    "key": "zahl.3",
+    "datei": "pc-zahl-3.mp3"
+  },
+  {
+    "key": "zahl.4",
+    "datei": "pc-zahl-4.mp3"
+  },
+  {
+    "key": "zahl.5",
+    "datei": "pc-zahl-5.mp3"
   }
 ]
