@@ -308,7 +308,7 @@ Bis zur Klärung wird konservativ geplant: kein Datenhalt allein auf dem Gerät.
 | Hoster | GitHub/Vercel (US-Unternehmen) | Deutscher/EU-Host mit **AVV**: z. B. Hetzner, IONOS oder Schulträger-Server |
 | TLS | durch Plattform | Caddy (automatisch) oder nginx + Zertifikat |
 
-Zeitliche Konsequenz: Stufe 2 (EU-Host mit AVV) ist spätestens früh/mitte März 2027 live (Phase P4), weil bereits R2 mit echten Kindern läuft. Phase P5 härtet den Betrieb für R3 (Löschjobs, Forschungsexport).
+Zeitliche Konsequenz: Stufe 2 (EU-Host mit AVV) ist spätestens früh/mitte März 2027 live (Phase P4), weil bereits R2 mit echten Kindern läuft. Phase P5 härtet den Betrieb für R3 (Löschjobs, Forschungsexport). Anleitung für den Betrieb auf einem EU-Host: [deploy/eu-host.md](../deploy/eu-host.md).
 
 ### 7.1 Warum keine US-Hoster im Pilot
 
@@ -377,6 +377,8 @@ Der Anspruch "SSO-ready" bedeutet architektonisch: Lehrkraft-Auth als austauschb
 | **Löschung Serverdaten** | Alle Serverdaten (alle Klassen, Sitzungen, Ereignisse, Profile, Backups) werden zum Schuljahresende gelöscht (Datum: zu verifizieren (R0)); die letzten verzögerten Tests aus R3 müssen vorher abgeschlossen sein. Täglicher Job löscht Klassen nach `loeschdatum`. |
 | **Papierlisten** | Lehrkräfte vernichten die Papierlisten Alias↔Name zum Schuljahresende. Ab dann sind die Forschungsdaten anonym; bis dahin ist Widerruf der Einwilligung möglich. |
 | **Auswertung** | Die Analyse (R4, Aug–Okt 2027) arbeitet ausschließlich mit dem anonymen Export. |
+| **Löschjob: Export-Sperre (P5)** | Der Löschjob (und `loeschen:klasse`) **verweigert** Klassen mit einwilligenden Kindern, deren Daten noch in keinem Export stehen; nur mit ausdrücklichem `--ohne-export`, der Vorgang steht im `loesch_log`. Der automatische Lauf nutzt `--ohne-export` nie. |
+| **Planer (P5)** | Der API-Prozess führt einmal je UTC-Kalendertag (erster Lauf 30 s nach Start) erst den Löschjob, dann die Datenbank-Sicherung mit Aufräumen nach `LERNTYP_BACKUP_TAGE` aus (`apps/api/src/planer.ts`); abgeschaltet mit `LERNTYP_PLANER=0`, in Tests nie gestartet. Gelöschte Daten bleiben bis zum Ablauf der Backup-Frist in den Sicherungen (04 §7). |
 | **Vorzeitige Löschung** | Lehrkraft/Admin kann eine Klasse oder ein Kind löschen (z. B. bei Widerruf); Wirkung auf bereits exportierte Daten: siehe [04](04-datenschutz-genehmigungen.md) §7. |
 | **Nicht-einwilligende Kinder** | Unter Spur A (schulischer Einsatz) werden ihre Daten für die Stunde verarbeitet, einschließlich Klassengrafik und eigenem Profil. Sie gelangen nie in den Forschungsexport und werden zum Schuljahresende mit allen Serverdaten gelöscht. |
 

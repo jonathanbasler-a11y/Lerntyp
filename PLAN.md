@@ -21,7 +21,7 @@ Diese Roadmap setzt die Spezifikation in `docs/` in Phasen um. Rangfolge der Que
 | R3 Feldstudie | Mai – Jul 2027 | **P5 fertig vor Mai 2027** (Löschjobs, Forschungsexport, Härtung) |
 | R4 Auswertung | Aug – Okt 2027 | kein Build; Analyse nur am anonymen Export |
 
-Rückwärtsplanung: P1 bis Mitte Dez 2026, P2 bis Mitte Jan 2027, P3 bis Ende Jan 2027, P4 bis Mitte Feb 2027 (Puffer für Co-Design-Änderungen), P5 vor R3. Hosting-Stufe 2 (EU-Host mit AVV) ist Teil von P4, weil R2 bereits mit echten Kindern läuft (03 §7, 04 §5).
+Rückwärtsplanung: P1 bis Mitte Dez 2026, P2 bis Mitte Jan 2027, P3 bis Ende Jan 2027, P4 bis Mitte Feb 2027 (Puffer für Co-Design-Änderungen), P5 vor R3. Hosting-Stufe 2 (EU-Host mit AVV) ist von P4 nach P5 / vor R2 verschoben (`deploy/eu-host.md`), weil R2 bereits mit echten Kindern läuft (03 §7, 04 §5).
 
 ---
 
@@ -137,6 +137,8 @@ Rückwärtsplanung: P1 bis Mitte Dez 2026, P2 bis Mitte Jan 2027, P3 bis Ende Ja
 - [ ] Frontend und API von P4 laufen auf EU-Host ohne Requests an US-Dienste (Netzwerk-Test gegen Live-Build); AVV liegt vor.
 - [ ] Echtgerätetest auf Shared iPad durchgeführt und dokumentiert (Voraussetzung für Tor 2).
 
+**Hinweis (EU-Hosting):** Das EU-Hosting (Stufe 2) + AVV ist von P4 nach **P5 / vor R2** verschoben; Anleitung: `deploy/eu-host.md`.
+
 **Hinweis zur Reihenfolge:** Die P4-Inhalte (Strategie-Parcours, Lernprofil, Cockpit-Ansicht, Ausdruck) werden **vor P3** gebaut, als Demo-MVP auf einem Gerät mit Mock-Daten (kein Server). Das EU-Hosting (Stufe 2) + AVV bleibt **vor R2 verpflichtend** und wandert zu P3/P5; die Abnahmekriterien zu EU-Host und Echtgerätetest sind erst dort erfüllbar.
 
 **Abhängigkeiten:** P3. **Zeitlich: fertig bis Anfang März 2027 für R2; EU-Hosting (Stufe 2) + AVV live vor R2 (früh/mitte März 2027).** Änderungen aus R1 (Items, Konzept) fließen vorher ein.
@@ -145,10 +147,10 @@ Rückwärtsplanung: P1 bis Mitte Dez 2026, P2 bis Mitte Jan 2027, P3 bis Ende Ja
 
 ## Phase 5: Pilot-Härtung (Löschjobs, Forschungsexport)
 
-**Ziel:** Gehärteter Betrieb mit echten Klassen auf dem bereits in P4 aufgebauten EU-Host; **vor R3 (Mai 2027)** abgeschlossen.
+**Ziel:** Gehärteter Betrieb mit echten Klassen auf dem EU-Host (Aufbau vor R2 nach `deploy/eu-host.md`); **vor R3 (Mai 2027)** abgeschlossen.
 
 **Umfang**
-- Härtung des in P4 aufgebauten EU-Hostings (Backups, Monitoring, Rate-Limits; 03 §8).
+- Härtung des EU-Hostings (Anleitung `deploy/eu-host.md`) (Backups, Monitoring, Rate-Limits; 03 §8).
 - Datenlebenszyklus (03 §10): Forschungsexport vor der Serverlöschung; Löschjob für alle Serverdaten zum Schuljahresende (inkl. Backups; Datum zu verifizieren (R0)); vorzeitige Löschung je Klasse/Kind; Papierlisten werden von den Lehrkräften zum Schuljahresende vernichtet; Analyse R4 nur am anonymen Export.
 - Forschungsexport: nur Kinder mit `consent_research = true`, Alias durch zufällige Forschungs-ID ersetzt, Export-Protokoll (03 §10). Nicht einwilligende Kinder bleiben unter Spur A voll nutzbar (Klassengrafik, eigenes Profil), nie im Export.
 - Datenschutz-Umsetzung nach 04: TOM-Übersicht (04 §6.6), Löschkonzept und Betroffenenrechte (04 §7), AVV-Checkliste (04 §6.5); Datenkatalog (04 §3) wird mit dem Datenmodell abgeglichen.
@@ -157,12 +159,12 @@ Rückwärtsplanung: P1 bis Mitte Dez 2026, P2 bis Mitte Jan 2027, P3 bis Ende Ja
 
 **Abnahmekriterien**
 - [ ] EU-Hosting aus P4 ist gehärtet; erneuter Netzwerk-Test gegen Live-Build ohne Requests an US-Dienste.
-- [ ] Live-Build ist ohne Mock-Adapter; Modus `live` per Konfiguration.
-- [ ] Löschjob-Test: Klasse mit `loeschdatum` in der Vergangenheit wird vollständig entfernt (Sitzungen, Teilnehmer, Ereignisse, Antworten, Profile); Backup-Frist dokumentiert.
-- [ ] Export enthält nur Kinder mit `consent_research = true`, Alias durch zufällige Forschungs-ID ersetzt, ohne Direktidentifikatoren; Export-Protokoll wird geschrieben; Export läuft vor dem Löschjob (Test).
-- [ ] Widerruf/vorzeitige Löschung eines Kindes entfernt dessen Daten (Test).
-- [ ] Wiederherstellungstest aus Backup.
-- [ ] Doc-Konformität zu 04 (TOM, Löschkonzept) bestätigt; offene Rechtsfragen sind weiterhin als „zu verifizieren (R0)“ geführt.
+- [x] Live-Build ist ohne Mock-Adapter; Modus `live` per Konfiguration (`build:live`, `check:live`).
+- [x] Löschjob-Test: Klasse mit `loeschdatum` in der Vergangenheit wird vollständig entfernt (Sitzungen, Teilnehmer, Ereignisse, Antworten, Profile); Backup-Frist dokumentiert.
+- [x] Export enthält nur Kinder mit `consent_research = true`, Alias durch zufällige Forschungs-ID ersetzt, ohne Direktidentifikatoren; Export-Protokoll wird geschrieben; Export läuft vor dem Löschjob (Test).
+- [x] Widerruf/vorzeitige Löschung eines Kindes entfernt dessen Daten (Test).
+- [x] Wiederherstellungstest aus Backup (automatisiert; Restore auf dem echten Host vor R2 einmal probeweise, `deploy/eu-host.md` §8).
+- [ ] Doc-Konformität zu 04 (TOM, Löschkonzept) bestätigt (Docs aktualisiert, Abnahme/Freigabe offen); offene Rechtsfragen sind weiterhin als „zu verifizieren (R0)“ geführt.
 
 **Abhängigkeiten:** P4 (inkl. EU-Hosting); Ergebnisse aus R0 (Rechtsbewertung, Löschtermin) und die Genehmigungen (04 §5). **Zeitlich: vor R3 (Mai 2027).**
 

@@ -1,6 +1,6 @@
 # CLAUDE.md – Lerntyp
 
-Tablet-Lern-App für Klassenstufe 4 in Baden-Württemberg (9–10 Jahre). Kinder erkunden gemeinsam im Unterricht, **wie** sie lernen: mit einem stärkenorientierten **Lernprofil** („Mein Lernprofil“: drei Stärken + eine Lern-Superkraft) und dem Klassenexperiment **Lerndetektive** (Bedingungen `wort`, `bild`, `bild_wort`). Lehrkräfte steuern die **Sitzung** über das **Lehrkraft-Cockpit**; Kinder nutzen einen **Lernausweis** mit **Alias**. Stand: Demo auf GitHub Pages mit dem vollständigen Lerndetektive-Experiment (Mock-Daten, synthetische Stimme, Bild-Werkzeuge). Offen: P3 (Server, getrennte Geräte) und P4 (Strategie-Parcours, Lernprofil).
+Tablet-Lern-App für Klassenstufe 4 in Baden-Württemberg (9–10 Jahre). Kinder erkunden gemeinsam im Unterricht, **wie** sie lernen: mit einem stärkenorientierten **Lernprofil** („Mein Lernprofil“: drei Stärken + eine Lern-Superkraft) und dem Klassenexperiment **Lerndetektive** (Bedingungen `wort`, `bild`, `bild_wort`). Lehrkräfte steuern die **Sitzung** über das **Lehrkraft-Cockpit**; Kinder nutzen einen **Lernausweis** mit **Alias**. Stand: Demo auf GitHub Pages mit dem vollständigen Lerndetektive-Experiment (Mock-Daten, synthetische Stimme, Bild-Werkzeuge). P3 (Server, getrennte Geräte) und P5 (Löschjob, Forschungsexport, Sicherungen, EU-Host-Anleitung `deploy/eu-host.md`) sind auf Branches implementiert. Offen: echter EU-Host mit AVV, R0-Klärungen (Rechtsfragen, Löschtermin), P4 (Strategie-Parcours, Lernprofil).
 
 ## Die wichtigste Regel
 **Keine Lerntyp-Etiketten.** Kein UI-Text, kein Datenfeld, kein Ergebnis und kein Export ordnet einem Kind einen Typ, ein Niveau, eine Note, ein Ranking oder einen Vergleich zu. Profile beschreiben **beobachtetes Verhalten** (Vergangenheitsform, konkrete Station). Verbindliche Sprachregeln: `docs/01-konzept.md` §7.4. Hintergrund: Dossier §1.1.
@@ -31,6 +31,7 @@ Der Code richtet sich nach den Docs, nie umgekehrt. Widersprüche werden im Phas
 - `npm run lint` · `npm run validate:data` – Lint und Datenprüfung
 - `npm run build` · `npm run build:live` · `npm run check:live` – Demo-Build, Live-Build, Prüfung „kein Mock im Live-Build“
 - `npm run e2e -- --trace off` – Playwright (iPad-Viewport)
+- API/Betrieb (`apps/api`, Details `apps/api/README.md`; im Container mit `docker compose exec api npm run … -- …`): `npm run klasse:anlegen -- --name 4a` · `npm run export:forschung -- --klasse 4a --ziel <Ordner> --durch "<Name>"` · `npm run loeschen:faellige [-- --ohne-export]` · `npm run loeschen:klasse -- --klasse 4a` · `npm run loeschen:kind -- --klasse 4a --alias <Alias>` · `npm run backup` · `npm run restore -- <sicherung.sqlite> --ja` · `npm run lasttest -- --zugangscode …`
 - `npm run audio:erzeugen` · `npm run bilder:erzeugen -- --start 0 --anzahl 5` · `npm run bilder:hintergrund -- art/ausgabe` · `npm run bilder:konvertieren -- art/ausgabe` · `npm run bilder:pruefen` – Medien
 
 ## Bilder (game-art-pipeline-Skill)
