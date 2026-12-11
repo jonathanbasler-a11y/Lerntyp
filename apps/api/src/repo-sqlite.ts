@@ -2,7 +2,7 @@ import type Database from 'better-sqlite3';
 import { randomUUID } from 'node:crypto';
 import type { EventEnvelope, Rotation } from '@lerntyp/shared';
 import type { Repo } from './repo';
-import type { AntwortRow, Art, EreignisRow, KlasseRow, SitzungRow, TeilnehmerRow } from './types';
+import type { AntwortRow, Art, EreignisRow, ExportLogRow, KlasseRow, LoeschAusloeser, SitzungRow, TeilnehmerRow } from './types';
 
 interface TeilnehmerDb {
   id: string;
@@ -29,7 +29,7 @@ interface EreignisDb extends Omit<EreignisRow, 'sitzung' | 'payload'> {
 }
 
 export class SqliteRepo implements Repo {
-  constructor(private readonly db: Database.Database) {}
+  constructor(readonly db: Database.Database) {}
 
   async klasseAnlegen(k: Parameters<Repo['klasseAnlegen']>[0], aliasse: readonly string[]): Promise<void> {
     const jetzt = new Date().toISOString();
@@ -155,6 +155,100 @@ export class SqliteRepo implements Repo {
   async letzteAktivitaet(sitzungId: string): Promise<Map<string, string>> {
     const rows = this.db.prepare('SELECT teilnehmer_alias AS alias, MAX(empfangen_am) AS zuletzt FROM ereignis WHERE sitzung_id = ? GROUP BY teilnehmer_alias').all(sitzungId) as { alias: string; zuletzt: string }[];
     return new Map(rows.map((r) => [r.alias, r.zuletzt]));
+  }
+
+  async ping(): Promise<void> {
+    const r = this.db.prepare('SELECT 1 AS ok').get() as { ok: number } | undefined;
+    if (r?.ok !== 1) throw new Error('Datenbank antwortet nicht.');
+  }
+
+  async klassen(): Promise<KlasseRow[]> {
+    return this.db.prepare('SELECT * FROM klasse ORDER BY erstellt_am, rowid').all() as KlasseRow[];
+  }
+
+  async faelligeKlassen(heute: string): Promise<KlasseRow[]> {
+    return this.db.prepare('SELECT * FROM klasse WHERE loeschdatum IS NOT NULL AND loeschdatum <= ? ORDER BY loeschdatum, rowid').all(heute) as KlasseRow[];
+  }
+
+  async forschungsDaten(klasseId: string) {
+    const kinder = (this.db.prepare('SELECT * FROM teilnehmer WHERE klasse_id = ? AND consent_research = 1 ORDER BY alias').all(klasseId) as TeilnehmerDb[]).map(alsTeilnehmer);
+    const sitzungen = await this.sitzungenDerKlasse(klasseId);
+    const rows = this.db
+      .prepare(
+        `SELECT e.* FROM ereignis e
+         JOIN sitzung s ON s.id = e.sitzung_id
+         JOIN teilnehmer t ON t.klasse_id = s.klasse_id AND t.alias = e.teilnehmer_alias
+         WHERE s.klasse_id = ? AND t.consent_research = 1
+         ORDER BY e.zeitstempel, e.client_seq, e.rowid`,
+      )
+      .all(klasseId) as EreignisDb[];
+    const ereignisse = rows.map(({ sitzung_id, payload, ...rest }) => ({ ...rest, sitzung: sitzung_id, payload: JSON.parse(payload) as Record<string, unknown> }));
+    return { kinder, sitzungen, ereignisse };
+  }
+
+  async forschungsStand(klasseId: string): Promise<string | null> {
+    const r = this.db
+      .prepare(
+        `SELECT MAX(e.empfangen_am) AS ereignis, MAX(t.consent_gesetzt_am) AS einwilligung FROM ereignis e
+         JOIN sitzung s ON s.id = e.sitzung_id
+         JOIN teilnehmer t ON t.klasse_id = s.klasse_id AND t.alias = e.teilnehmer_alias
+         WHERE s.klasse_id = ? AND t.consent_research = 1`,
+      )
+      .get(klasseId) as { ereignis: string | null; einwilligung: string | null };
+    if (!r.ereignis) return null;
+    return r.einwilligung && r.einwilligung > r.ereignis ? r.einwilligung : r.ereignis;
+  }
+
+  async letzterExport(klasseId: string): Promise<string | null> {
+    const r = this.db.prepare('SELECT MAX(zeitpunkt) AS z FROM export_log WHERE klasse_id = ?').get(klasseId) as { z: string | null };
+    return r.z;
+  }
+
+  async schreibeExportLog(e: Omit<ExportLogRow, 'id'>): Promise<void> {
+    this.db
+      .prepare('INSERT INTO export_log (id, durch, zeitpunkt, klasse_id, klasse_bezeichnung, anzahl_kinder, anzahl_ereignisse, dateien) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
+      .run(randomUUID(), e.durch, e.zeitpunkt, e.klasse_id, e.klasse_bezeichnung, e.anzahl_kinder, e.anzahl_ereignisse, e.dateien);
+  }
+
+  async loescheKlasse(klasseId: string, p: { jetzt: string; ausgeloestDurch: LoeschAusloeser; ohneExport: boolean }) {
+    return this.db.transaction((): { kinder: number; ereignisse: number } | null => {
+      const k = this.db.prepare('SELECT * FROM klasse WHERE id = ?').get(klasseId) as KlasseRow | undefined;
+      if (!k) return null;
+      const n = (sql: string) => (this.db.prepare(sql).get(klasseId) as { n: number }).n;
+      const kinder = n('SELECT COUNT(*) AS n FROM teilnehmer WHERE klasse_id = ?');
+      const ereignisse = n('SELECT COUNT(*) AS n FROM ereignis WHERE sitzung_id IN (SELECT id FROM sitzung WHERE klasse_id = ?)');
+      // Explizit in Abhängigkeitsreihenfolge (die Fremdschlüssel kaskadieren zusätzlich).
+      const sitz = '(SELECT id FROM sitzung WHERE klasse_id = ?)';
+      this.db.prepare(`DELETE FROM antwort WHERE sitzung_id IN ${sitz}`).run(klasseId);
+      this.db.prepare(`DELETE FROM ereignis WHERE sitzung_id IN ${sitz}`).run(klasseId);
+      this.db.prepare(`DELETE FROM beitritt WHERE sitzung_id IN ${sitz}`).run(klasseId);
+      this.db.prepare('DELETE FROM sitzung WHERE klasse_id = ?').run(klasseId);
+      this.db.prepare('DELETE FROM teilnehmer WHERE klasse_id = ?').run(klasseId);
+      this.db.prepare('DELETE FROM klasse WHERE id = ?').run(klasseId);
+      this.db
+        .prepare('INSERT INTO loesch_log (id, zeitpunkt, art, klasse_id, klasse_bezeichnung, ausgeloest_durch, ohne_export, anzahl_kinder, anzahl_ereignisse) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)')
+        .run(randomUUID(), p.jetzt, 'klasse', k.id, k.name_intern, p.ausgeloestDurch, p.ohneExport ? 1 : 0, kinder, ereignisse);
+      return { kinder, ereignisse };
+    })();
+  }
+
+  async loescheKind(klasseId: string, alias: string, p: { jetzt: string; ausgeloestDurch: LoeschAusloeser }) {
+    return this.db.transaction((): { ereignisse: number } | null => {
+      const t = this.db.prepare('SELECT id FROM teilnehmer WHERE klasse_id = ? AND alias = ?').get(klasseId, alias) as { id: string } | undefined;
+      const k = this.db.prepare('SELECT name_intern FROM klasse WHERE id = ?').get(klasseId) as { name_intern: string | null } | undefined;
+      if (!t || !k) return null;
+      const sitz = '(SELECT id FROM sitzung WHERE klasse_id = ?)';
+      const ereignisse = (this.db.prepare(`SELECT COUNT(*) AS n FROM ereignis WHERE teilnehmer_alias = ? AND sitzung_id IN ${sitz}`).get(alias, klasseId) as { n: number }).n;
+      this.db.prepare(`DELETE FROM antwort WHERE teilnehmer_alias = ? AND sitzung_id IN ${sitz}`).run(alias, klasseId);
+      this.db.prepare(`DELETE FROM ereignis WHERE teilnehmer_alias = ? AND sitzung_id IN ${sitz}`).run(alias, klasseId);
+      this.db.prepare('DELETE FROM beitritt WHERE teilnehmer_id = ?').run(t.id);
+      this.db.prepare('DELETE FROM teilnehmer WHERE id = ?').run(t.id);
+      // Im Protokoll steht bewusst kein Alias.
+      this.db
+        .prepare('INSERT INTO loesch_log (id, zeitpunkt, art, klasse_id, klasse_bezeichnung, ausgeloest_durch, ohne_export, anzahl_kinder, anzahl_ereignisse) VALUES (?, ?, ?, ?, ?, ?, 0, 1, ?)')
+        .run(randomUUID(), p.jetzt, 'kind', klasseId, k.name_intern, p.ausgeloestDurch, ereignisse);
+      return { ereignisse };
+    })();
   }
 
   schliessen(): void {

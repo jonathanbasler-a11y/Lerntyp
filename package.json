@@ -27,7 +27,14 @@
     "bilder:hintergrund": "python -I scripts/bilder/hintergrund.py",
     "bilder:konvertieren": "node scripts/bilder/konvertieren.mjs",
     "bilder:pruefen": "tsx scripts/bilder/pruefen.ts",
-    "klasse:anlegen": "tsx apps/api/src/cli/klasse-anlegen.ts"
+    "klasse:anlegen": "tsx apps/api/src/cli/klasse-anlegen.ts",
+    "loeschen:faellige": "tsx apps/api/src/cli/loeschen-faellige.ts",
+    "loeschen:klasse": "tsx apps/api/src/cli/loeschen-klasse.ts",
+    "loeschen:kind": "tsx apps/api/src/cli/loeschen-kind.ts",
+    "export:forschung": "tsx apps/api/src/cli/export-forschung.ts",
+    "backup": "tsx apps/api/src/cli/backup.ts",
+    "restore": "tsx apps/api/src/cli/restore.ts",
+    "lasttest": "tsx apps/api/scripts/lasttest.ts"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",

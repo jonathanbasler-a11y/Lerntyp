@@ -2,10 +2,37 @@
 # Die CSP entspricht frontendCsp() aus apps/api/src/security.ts (ein Test prüft das).
 {
 	admin off
+
+	# Betriebslog (Fehler, TLS): nie IP-Adressen oder Zugangs-Token (03 §8, Datensparsamkeit; zu verifizieren (R0) mit Datenschutzbeauftragtem).
+	log {
+		format filter {
+			wrap console
+			fields {
+				request>remote_ip ip_mask {
+					ipv4 16
+					ipv6 32
+				}
+				request>client_ip ip_mask {
+					ipv4 16
+					ipv6 32
+				}
+				request>remote_port delete
+				request>headers delete
+				request>uri query {
+					delete token
+				}
+			}
+		}
+	}
 }
 
 {$SITE_ADDRESS::80} {
 	encode zstd gzip
+
+	# Zugriffslog aus: keine Zeile je Anfrage, damit keine IP-Adressen (auch nicht gekürzt) auf der Platte landen.
+	log {
+		output discard
+	}
 
 	header {
 		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"

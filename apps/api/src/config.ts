@@ -1,4 +1,5 @@
 import { randomBytes } from 'node:crypto';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export interface RateLimits {
@@ -27,6 +28,16 @@ export interface Config {
   lehrkraftTokenSekunden: number;
   kindTokenSekunden: number;
   rateLimit: RateLimits;
+  /** Standard-Löschdatum neuer Klassen (JJJJ-MM-TT, Schuljahresende; Datum zu verifizieren (R0)); `null` = keines. */
+  schuljahresende: string | null;
+  /** Verzeichnis der Datenbank-Sicherungen. */
+  backupDir: string;
+  /** Aufbewahrung der Sicherungen in Tagen. */
+  backupTage: number;
+  /** Täglicher Löschjob und tägliche Sicherung im API-Prozess (`server.ts`); Tests starten den Planer nie. */
+  planer: boolean;
+  /** Fastify-Log-Level (`silent` schaltet Logs aus). Logs enthalten nie IP-Adressen. */
+  logLevel: string;
   /** Wird in Produktion verlangt; verhindert, dass ein flüchtiges Geheimnis unbemerkt genutzt wird. */
   produktion: boolean;
 }
@@ -48,10 +59,20 @@ export function ladeConfig(env: NodeJS.ProcessEnv = process.env): Config {
     tokenSecret = randomBytes(32).toString('hex');
   }
   if (produktion && tokenSecret.length < 32) throw new Error('LERNTYP_TOKEN_SECRET ist zu kurz (mindestens 32 Zeichen).');
+  const schuljahresende = env['LERNTYP_SCHULJAHRESENDE'] || null;
+  if (schuljahresende && (!/^\d{4}-\d{2}-\d{2}$/.test(schuljahresende) || Number.isNaN(Date.parse(schuljahresende)))) {
+    throw new Error(`LERNTYP_SCHULJAHRESENDE muss ein Datum JJJJ-MM-TT sein, nicht „${schuljahresende}“.`);
+  }
+  const dbPath = env['LERNTYP_DB_PATH'] ?? './data/lerntyp.sqlite';
   return {
     port: zahl(env['PORT'], 3000),
     host: env['HOST'] ?? '0.0.0.0',
-    dbPath: env['LERNTYP_DB_PATH'] ?? './data/lerntyp.sqlite',
+    dbPath,
+    schuljahresende,
+    backupDir: env['LERNTYP_BACKUP_DIR'] ?? join(dirname(dbPath), 'backups'),
+    backupTage: zahl(env['LERNTYP_BACKUP_TAGE'], 7),
+    planer: env['LERNTYP_PLANER'] !== '0',
+    logLevel: env['LERNTYP_LOG_LEVEL'] ?? (produktion ? 'info' : 'silent'),
     tokenSecret,
     corsOrigin: env['LERNTYP_CORS_ORIGIN'] || null,
     dataDir: env['LERNTYP_DATA_DIR'] ?? fileURLToPath(new URL('../../../data', import.meta.url)),
@@ -59,7 +80,7 @@ export function ladeConfig(env: NodeJS.ProcessEnv = process.env): Config {
     lehrkraftTokenSekunden: zahl(env['LERNTYP_LEHRKRAFT_TOKEN_SEKUNDEN'], 8 * 3600),
     kindTokenSekunden: zahl(env['LERNTYP_KIND_TOKEN_SEKUNDEN'], 12 * 3600),
     rateLimit: {
-      global: zahl(env['LERNTYP_RATE_GLOBAL'], 600),
+      global: zahl(env['LERNTYP_RATE_GLOBAL'], 3000), // eine ganze Klasse teilt sich oft eine Schul-IP (NAT)
       anmeldung: zahl(env['LERNTYP_RATE_ANMELDUNG'], 10),
       beitritt: zahl(env['LERNTYP_RATE_BEITRITT'], 30),
       ereignisse: zahl(env['LERNTYP_RATE_EREIGNISSE'], 300),
