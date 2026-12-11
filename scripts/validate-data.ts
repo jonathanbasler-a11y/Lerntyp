@@ -3,7 +3,7 @@ import { existsSync, readFileSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { z } from 'zod';
-import { DemoSchema, TexteSchema } from '../packages/shared/src/data';
+import { AliasWortlisteSchema, DemoSchema, TexteSchema } from '../packages/shared/src/data';
 import { LerndetektiveDatenSchema } from '../packages/shared/src/lerndetektive/daten';
 import { S1DatenSchema, S2DatenSchema, S3DatenSchema } from '../packages/shared/src/parcours/daten';
 import { KartenDatenSchema } from '../packages/shared/src/profil/daten';
@@ -55,6 +55,7 @@ export const BilderSchema = z.object({ vorhanden: z.array(z.string().regex(/^[a-
 const FILES = [
   { rel: 'texte/de.json', schema: TexteSchema },
   { rel: 'demo/aliasse.json', schema: DemoSchema },
+  { rel: 'aliasse/tiere.json', schema: AliasWortlisteSchema },
   { rel: 'lerndetektive/experiment.json', schema: LerndetektiveDatenSchema },
   { rel: 'lerndetektive/platzhalter.json', schema: PlatzhalterSchema },
   { rel: 'demo/simulation.json', schema: SimulationSchema },

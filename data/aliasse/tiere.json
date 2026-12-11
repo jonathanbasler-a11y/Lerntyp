@@ -1,0 +1,4 @@
+{
+  "hinweis": "Wortliste für Aliasse (Tier-NN) beim Anlegen einer Klasse (npm run klasse:anlegen). Nur Tiernamen, keine Personennamen.",
+  "tiere": ["Fuchs", "Igel", "Eule", "Hase", "Otter", "Dachs", "Biber", "Reh", "Luchs", "Falke", "Specht", "Marder", "Wiesel", "Maulwurf", "Frosch", "Molch", "Hirsch", "Bussard", "Uhu", "Spatz", "Meise", "Rabe", "Storch", "Kranich", "Schwan", "Delfin", "Seehund", "Pinguin", "Panda", "Koala", "Lama", "Zebra", "Giraffe", "Elch", "Wolf", "Bär", "Adler", "Kolibri", "Papagei", "Gecko"]
+}

@@ -20,3 +20,13 @@ export const DemoSchema = z
   })
   .refine((d) => new Set(d.aliasse.map((a) => a.alias)).size === d.aliasse.length, 'Aliasse müssen eindeutig sein');
 export type DemoData = z.infer<typeof DemoSchema>;
+
+/** data/aliasse/tiere.json: Tiernamen für generierte Aliasse „Tier-NN“ (Server-CLI `klasse:anlegen`). */
+export const AliasWortlisteSchema = z
+  .object({
+    hinweis: z.string().optional(),
+    tiere: z.array(z.string().regex(/^[A-ZÄÖÜ][a-zäöüß]+$/, 'Tiername muss ein einzelnes Wort sein')).min(30),
+  })
+  .strict()
+  .refine((d) => new Set(d.tiere).size === d.tiere.length, 'Tiernamen müssen eindeutig sein');
+export type AliasWortliste = z.infer<typeof AliasWortlisteSchema>;
