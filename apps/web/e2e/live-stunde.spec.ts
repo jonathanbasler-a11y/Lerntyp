@@ -120,13 +120,17 @@ test('Cockpit: Hinweis in jeder Ansicht, keine Prozentwerte in der Live-Liste, E
   // Einwilligung je Alias
   await page.getByTestId('tab-klasse').click();
   const alias = k.aliasse[5] ?? '';
+  // Chromium- und WebKit-Projekt teilen sich denselben Test-Server: Ausgangszustand nicht annehmen,
+  // sondern umschalten, vom Server zurücklesen und am Ende wiederherstellen.
   const box = page.getByTestId(`einwilligung-${alias}`);
-  await expect(box).not.toBeChecked();
-  await box.check();
-  await expect(box).toBeChecked();
+  const vorher = await box.isChecked();
+  await box.setChecked(!vorher);
+  await expect(box).toBeChecked({ checked: !vorher });
   await page.getByTestId('tab-profile').click();
   await page.getByTestId('tab-klasse').click();
-  await expect(page.getByTestId(`einwilligung-${alias}`)).toBeChecked(); // vom Server gelesen
+  await expect(page.getByTestId(`einwilligung-${alias}`)).toBeChecked({ checked: !vorher }); // vom Server gelesen
+  await page.getByTestId(`einwilligung-${alias}`).setChecked(vorher);
+  await expect(page.getByTestId(`einwilligung-${alias}`)).toBeChecked({ checked: vorher });
 
   // Lernausweise: ein Ausweis je Alias mit QR (Sitzungscode + Alias, kein Name)
   await page.getByTestId('ausweise-drucken').click();
