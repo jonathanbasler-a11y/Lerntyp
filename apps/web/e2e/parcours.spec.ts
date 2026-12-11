@@ -121,8 +121,12 @@ test('Prüfen: Vorlese-Knopf spielt den Ergebnissatz aus Bausteinen in Reihenfol
       expect(mp3.filter((n) => n.startsWith('pc-zahl-') || n.startsWith('pc-pruefen-'))).toEqual([]); // kein Autoplay
       await page.getByTestId('vorlesen').click();
       // „Du hast 4 geschafft, du hattest 5 geplant.“: Bausteine in der Reihenfolge des Bildschirmtexts
+      // WebKit lädt Medien mit zwei Anfragen (erste Anfrage + Range-Anfrage): direkt aufeinanderfolgende
+      // Wiederholungen derselben Datei zählen als ein Abspielen.
+      const abgespielt = () =>
+        mp3.filter((n) => n.startsWith('pc-zahl-') || n.startsWith('pc-pruefen-')).filter((n, i, a) => i === 0 || a[i - 1] !== n);
       await expect
-        .poll(() => mp3.filter((n) => n.startsWith('pc-zahl-') || n.startsWith('pc-pruefen-')))
+        .poll(abgespielt)
         .toEqual(['pc-pruefen-ziel-anders-1.mp3', 'pc-zahl-4.mp3', 'pc-pruefen-ziel-anders-2.mp3', 'pc-zahl-5.mp3', 'pc-pruefen-ziel-anders-3.mp3']);
     },
   });
