@@ -95,7 +95,7 @@ lerntyp/
 | Frontend | React + Vite | Verbreitet, schneller Build, statische Ausgabe → host-portabel. |
 | PWA | `vite-plugin-pwa` (Workbox) | Precache der App-Shell und Medien für Offline; Web-Manifest für Web-Clip/Startbildschirm. |
 | API | Fastify | Leichtgewichtig, schnelle Validierung, gute TS-Unterstützung, eingebaute Rate-Limit-Plugins. |
-| Live-Kanal | WebSocket **oder** SSE | Cockpit braucht nur Server→Client-Push; SSE ist einfacher und proxy-freundlich, WebSocket bei späterem Bedarf an Rückkanal. Entscheidung in Phase P3 per Prototyp (offen, §11). |
+| Live-Kanal | **SSE** (entschieden in P3) | Das Cockpit braucht nur Server→Client-Push (Freigabe, Live-Status); SSE läuft über normales HTTP, ist proxy-freundlich (Caddy), verbindet sich per `EventSource` selbst wieder, und alle Schreibzugriffe laufen ohnehin über die idempotente REST-API. WebSocket nur bei späterem Bedarf an einem Rückkanal. |
 | Datenbank | SQLite (Pilot), Postgres optional | Pilot: ein Prozess, eine Datei, triviales Backup, kein DB-Betrieb. Postgres bei mehreren API-Instanzen oder höherer Last. Zugriff über dünne Repository-Schicht, damit der Wechsel lokal bleibt. |
 | Validierung | `zod`, geteilt | Dasselbe Schema validiert auf Client (vor Queue) und Server (beim Ingest); Typen werden abgeleitet. |
 | Tests | Vitest (Unit/Integration), Playwright (E2E) | Playwright mit iPad-Viewport/WebKit-Engine, Offline-Szenarien (Netz trennen, Storage leeren). Echtgerätetest auf Shared iPad bleibt nötig (R0/R2). |
@@ -386,7 +386,7 @@ Rechtliche Grundlagen, Fristen, Einwilligung und Genehmigungen: [04-datenschutz-
 
 ## 11. Offene Punkte
 
-1. **Live-Kanal**: WebSocket oder SSE (Prototyp in P3 entscheiden).
+1. ~~Live-Kanal~~ **Entschieden (P3): SSE** – Server→Client-Push genügt, einfacher und proxy-freundlicher als WebSocket (§3.2).
 2. ~~Lehrkraftzugang~~ **Entschieden**: klassenspezifischer Zugangscode im Pilot; Lehrkraft-Login nur als Option für später.
 3. ~~Mindestgruppengröße~~ **Entschieden**: ≥ 5 Kinder je angezeigter Untergruppe, sonst „Andere“ (§5).
 4. **Safari/WebKit-Speicherverhalten** (Eviction, Quoten) auf echten iPads: zu verifizieren (R0).
@@ -400,3 +400,5 @@ Rechtliche Grundlagen, Fristen, Einwilligung und Genehmigungen: [04-datenschutz-
 12. **Anonymisierungsverfahren** des Exports (Technik und Nachweis; Re-Identifikationsrisiko bei kleinen Klassen).
 13. **Skalierung**: ab wann Wechsel von SQLite auf Postgres (Klassenzahl, parallele Sitzungen)?
 14. **Barrierefreiheit/DaZ**: Umsetzung der Vorlesefunktion (für alle Kinder an, kein Merkmal gespeichert) (lokale Audio-Dateien vs. Browser-TTS ohne Drittanfrage), siehe [02](02-lerndetektive-experiment.md).
+
+- **Beitritt nur mit Sitzungscode + Alias (P3):** Wer beides kennt, kann als dieses Kind auftreten. Für den betreuten Klassenpilot vertretbar; vor R3 prüfen, ob der Lernausweis-QR ein zusätzliches Alias-Geheimnis tragen soll (zu entscheiden in P5).

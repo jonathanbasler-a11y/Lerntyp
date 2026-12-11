@@ -2,7 +2,6 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { berechneProfil, type Bedingung, type EventEnvelope, type LernEintrag, type ParcoursTyp } from '@lerntyp/shared';
 import type { ApiClient, SitzungsStand, Teilnehmer } from '../api/client';
 import { KindLeiste } from '../components/KindLeiste';
-import { demo } from '../demoData';
 import { daten } from '../lerndetektive/daten';
 import { berechneSchritt } from '../lerndetektive/schritt';
 import { EreignisSender, naechsteSeq } from '../lerndetektive/sender';
@@ -28,7 +27,7 @@ const hatTyp = (ev: readonly EventEnvelope[], typ: string, pruefe: (p: Record<st
  * Kinder-Ablauf der Lerndetektive: bestimmt mit `naechsterSchritt` den nächsten Schritt rein aus den
  * Ereignissen des Kindes und zeigt je `Schritt.art` einen Bildschirm. Kinder sehen nie Ergebnisse.
  */
-export function Kind({ client, alias, onZumStart }: { client: ApiClient; alias: string; onZumStart: () => void }) {
+export function Kind({ client, alias, sitzungscode, onZumStart }: { client: ApiClient; alias: string; sitzungscode: string; onZumStart: () => void }) {
   const [stand, setStand] = useState<SitzungsStand | null>(null);
   const [teilnehmer, setTeilnehmer] = useState<Teilnehmer | null>(null);
   const [ereignisse, setEreignisse] = useState<EventEnvelope[] | null>(null);
@@ -46,7 +45,7 @@ export function Kind({ client, alias, onZumStart }: { client: ApiClient; alias: 
     let abmelden: () => void = () => undefined;
     void (async () => {
       try {
-        const beitritt = await client.joinSession(demo.sitzungscode, alias);
+        const beitritt = await client.joinSession(sitzungscode, alias);
         const [s, ev] = await Promise.all([client.getStand(), client.getEvents({ alias })]);
         if (!aktiv) return;
         ereignisseRef.current = ev;
@@ -62,7 +61,7 @@ export function Kind({ client, alias, onZumStart }: { client: ApiClient; alias: 
       aktiv = false;
       abmelden();
     };
-  }, [client, alias]);
+  }, [client, alias, sitzungscode]);
 
   /** Erzeugt ein Ereignis, hängt es sofort lokal an und schickt es an den Adapter. */
   const senden = useCallback(

@@ -1,3 +1,4 @@
+import type { ProfilAnzeige } from '@lerntyp/shared';
 import { ProfilInhalt } from '../../components/ProfilInhalt';
 import type { Klasse } from '../../lerndetektive/hooks';
 import { anzeigeFuer } from '../../parcours/profil';
@@ -8,7 +9,11 @@ import { fuelle, t } from '../../text';
  * Kein Name, keine Ergebnisse, keine Vergleichswerte. Der Bildschirm-Rahmen (Knöpfe, Hinweis) wird im Druck ausgeblendet.
  */
 export function ProfilDruck({ klasse, alias, onZurueck }: { klasse: Klasse; alias: string; onZurueck: () => void }) {
-  const anzeige = anzeigeFuer(klasse.ereignisse.filter((e) => e.teilnehmer_alias === alias));
+  return <ProfilDruckAnsicht anzeige={anzeigeFuer(klasse.ereignisse.filter((e) => e.teilnehmer_alias === alias))} alias={alias} onZurueck={onZurueck} hinweis={t('hinweis.lernbegleitung')} />;
+}
+
+/** Druckblatt aus fertig berechneter Anzeige (Demo: aus Ereignissen, Live: aus der API). */
+export function ProfilDruckAnsicht({ anzeige, alias, onZurueck, hinweis }: { anzeige: ProfilAnzeige; alias: string; onZurueck: () => void; hinweis: string }) {
   return (
     <section className="druck-seite" aria-labelledby="h" data-testid="druck-ansicht">
       <div className="no-print druck-leiste">
@@ -27,7 +32,7 @@ export function ProfilDruck({ klasse, alias, onZurueck }: { klasse: Klasse; alia
         <ProfilInhalt anzeige={anzeige} />
       </article>
       <p className="notice no-print" role="note" data-testid="hinweis-lernbegleitung">
-        {t('hinweis.lernbegleitung')}
+        {hinweis}
       </p>
     </section>
   );

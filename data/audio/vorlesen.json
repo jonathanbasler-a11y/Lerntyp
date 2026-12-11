@@ -4,6 +4,22 @@
     "datei": "ui-start-titel.mp3"
   },
   {
+    "key": "beitritt.titel",
+    "datei": "ui-beitritt-titel.mp3"
+  },
+  {
+    "key": "beitritt.text",
+    "datei": "ui-beitritt-text.mp3"
+  },
+  {
+    "key": "beitritt.fehler",
+    "datei": "ui-beitritt-fehler.mp3"
+  },
+  {
+    "key": "beitritt.netz",
+    "datei": "ui-beitritt-netz.mp3"
+  },
+  {
     "key": "start.untertitel",
     "datei": "ui-start-untertitel.mp3"
   },

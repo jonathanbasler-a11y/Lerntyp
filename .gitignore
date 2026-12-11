@@ -18,3 +18,5 @@ playwright/.cache/
 # Bildausgabe aus ComfyUI (nur lokal)
 art/ausgabe/
 art/kandidaten/
+*.sqlite-wal
+*.sqlite-shm

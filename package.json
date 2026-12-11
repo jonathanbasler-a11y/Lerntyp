@@ -26,7 +26,8 @@
     "bilder:erzeugen": "python -I scripts/bilder/erzeugen.py",
     "bilder:hintergrund": "python -I scripts/bilder/hintergrund.py",
     "bilder:konvertieren": "node scripts/bilder/konvertieren.mjs",
-    "bilder:pruefen": "tsx scripts/bilder/pruefen.ts"
+    "bilder:pruefen": "tsx scripts/bilder/pruefen.ts",
+    "klasse:anlegen": "tsx apps/api/src/cli/klasse-anlegen.ts"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",

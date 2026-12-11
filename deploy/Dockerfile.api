@@ -1,0 +1,26 @@
+# API (Fastify + SQLite). Build-Kontext: Repo-Wurzel (docker compose baut mit context "..").
+FROM node:22-bookworm-slim AS deps
+RUN apt-get update && apt-get install -y --no-install-recommends python3 make g++ && rm -rf /var/lib/apt/lists/*
+WORKDIR /app
+COPY package.json package-lock.json ./
+COPY apps/api/package.json apps/api/
+COPY apps/web/package.json apps/web/
+COPY packages/shared/package.json packages/shared/
+# Nur API + gemeinsames Paket (+ tsx aus der Wurzel); better-sqlite3 wird bei Bedarf gebaut.
+RUN npm ci --workspace @lerntyp/api --workspace @lerntyp/shared --include-workspace-root
+
+FROM node:22-bookworm-slim
+ENV NODE_ENV=production LERNTYP_DB_PATH=/data/lerntyp.sqlite PORT=3000 HOST=0.0.0.0
+WORKDIR /app
+COPY --from=deps /app/node_modules ./node_modules
+COPY package.json package-lock.json tsconfig.base.json ./
+COPY packages/shared ./packages/shared
+COPY apps/api ./apps/api
+COPY data ./data
+RUN mkdir -p /data && chown node:node /data
+VOLUME /data
+USER node
+WORKDIR /app/apps/api
+EXPOSE 3000
+HEALTHCHECK --interval=15s --timeout=3s --start-period=10s CMD node -e "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"
+CMD ["npm", "run", "start"]

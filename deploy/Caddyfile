@@ -1,0 +1,36 @@
+# Auslieferung der Web-App und Weiterleitung von /api an die API (gleiche Origin: kein CORS nötig).
+# Die CSP entspricht frontendCsp() aus apps/api/src/security.ts (ein Test prüft das).
+{
+	admin off
+}
+
+{$SITE_ADDRESS::80} {
+	encode zstd gzip
+
+	header {
+		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Referrer-Policy no-referrer
+		# Kamera nur für den QR-Scan des Lernausweises (eigene Origin); sonst nichts.
+		Permissions-Policy "camera=(self), microphone=(), geolocation=()"
+		Cross-Origin-Resource-Policy same-site
+		-Server
+	}
+
+	handle /api/* {
+		# flush_interval -1: Server-Sent Events sofort durchreichen.
+		reverse_proxy api:3000 {
+			flush_interval -1
+		}
+	}
+
+	handle {
+		root * /srv
+		# Service Worker nie aus dem Cache: Updates der App kommen sofort an.
+		@sw path /sw.js /registerSW.js /manifest.webmanifest
+		header @sw Cache-Control "no-cache"
+		try_files {path} /index.html
+		file_server
+	}
+}

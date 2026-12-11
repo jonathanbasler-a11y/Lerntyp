@@ -1,0 +1,43 @@
+# Lerntyp: web (Caddy + gebaute Web-App, leitet /api weiter) und api (Fastify + SQLite).
+# Start: cd deploy && cp .env.example .env && (LERNTYP_TOKEN_SECRET eintragen) && docker compose up -d --build
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.api
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      LERNTYP_TOKEN_SECRET: ${LERNTYP_TOKEN_SECRET:?LERNTYP_TOKEN_SECRET in deploy/.env setzen (mindestens 32 Zeichen)}
+      LERNTYP_DB_PATH: /data/lerntyp.sqlite
+      LERNTYP_TRUST_PROXY: "1"
+      LERNTYP_LEHRKRAFT_TOKEN_SEKUNDEN: ${LERNTYP_LEHRKRAFT_TOKEN_SEKUNDEN:-28800}
+      LERNTYP_KIND_TOKEN_SEKUNDEN: ${LERNTYP_KIND_TOKEN_SEKUNDEN:-43200}
+      LERNTYP_RATE_ANMELDUNG: ${LERNTYP_RATE_ANMELDUNG:-10}
+      LERNTYP_RATE_BEITRITT: ${LERNTYP_RATE_BEITRITT:-30}
+    volumes:
+      - data:/data
+    expose:
+      - "3000"
+
+  web:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.web
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-:80}
+    ports:
+      - "${HTTP_PORT:-8080}:80"
+      - "443:443"
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  data:
+  caddy_data:
+  caddy_config:
