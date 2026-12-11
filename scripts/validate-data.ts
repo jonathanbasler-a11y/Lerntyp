@@ -109,6 +109,16 @@ export function datenTexte(dataDir: string): Map<string, string> {
     }
     for (const [s, text] of Object.entries(karten.data.tipps)) m.set(`tipp.${s}`, text);
   }
+  if (texte.success) {
+    // Prüfen-Satz aus Bausteinen: Satzteile um die Platzhalter und Zahlwörter 0–5 (wie scripts/audio/erzeugen.py)
+    const anders = texte.data['parcours.pruefen.ziel_anders'];
+    const teile = anders?.split(/\{[a-z]+\}/).map((x) => x.trim()) ?? [];
+    if (teile.length === 3) teile.forEach((teil, i) => m.set(`pruefen.ziel_anders.${i + 1}`, teil));
+    for (let n = 0; n <= 5; n++) {
+      const wort = texte.data[`parcours.zahl.${n}`];
+      if (wort) m.set(`zahl.${n}`, wort);
+    }
+  }
   return m;
 }
 

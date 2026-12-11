@@ -2,6 +2,8 @@ import { STRATEGIEN, type Strategie } from '@lerntyp/shared';
 import { useState } from 'react';
 import { StrategieSymbol } from '../../../components/StrategieSymbol';
 import { VorleseKnopf } from '../../../components/VorleseKnopf';
+import { vorlesenDateien } from '../../../lerndetektive/audio';
+import { pruefenSatzAudio } from '../../../parcours/audio';
 import { fuelle, t, type TextKey } from '../../../text';
 
 /**
@@ -22,6 +24,12 @@ export function Pruefen({
   const [gewaehlt, setGewaehlt] = useState<Strategie[]>([]);
   const umschalten = (s: Strategie) => setGewaehlt((alt) => (alt.includes(s) ? alt.filter((x) => x !== s) : [...alt, s]));
   const satz = zielErreicht ? t('parcours.pruefen.ziel_erreicht') : fuelle(t('parcours.pruefen.ziel_anders'), { n: geschafft, ziel });
+  // Titel, Ergebnissatz (bei „Ziel erreicht“ ganze Datei, sonst aus Bausteinen), Frage und Strategien in Bildschirmreihenfolge
+  const vorlese = [
+    ...vorlesenDateien(['parcours.pruefen.titel']),
+    ...(zielErreicht ? vorlesenDateien(['parcours.pruefen.ziel_erreicht']) : pruefenSatzAudio(geschafft, ziel)),
+    ...vorlesenDateien(['parcours.pruefen.geholfen', ...STRATEGIEN.map((s) => `strategie.${s}` as TextKey)]),
+  ];
   return (
     <section className="screen" aria-labelledby="h" data-testid="schritt-pruefen">
       <h1 id="h">{t('parcours.pruefen.titel')}</h1>
@@ -45,19 +53,7 @@ export function Pruefen({
           {t('parcours.pruefen.nichts')}
         </button>
       </div>
-      <VorleseKnopf
-        keys={[
-          'parcours.pruefen.titel',
-          ...(zielErreicht ? (['parcours.pruefen.ziel_erreicht'] as const) : []),
-          'parcours.pruefen.geholfen',
-          'strategie.gedaechtnis_training',
-          'strategie.haeppchen_lernen',
-          'strategie.doppelt_merken',
-          'strategie.mischen',
-          'strategie.warum_fragen',
-          'strategie.beispiele',
-        ]}
-      />
+      <VorleseKnopf dateien={vorlese} />
     </section>
   );
 }
