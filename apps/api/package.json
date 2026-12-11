@@ -6,7 +6,14 @@
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "start": "tsx src/server.ts",
-    "klasse:anlegen": "tsx src/cli/klasse-anlegen.ts"
+    "klasse:anlegen": "tsx src/cli/klasse-anlegen.ts",
+    "loeschen:faellige": "tsx src/cli/loeschen-faellige.ts",
+    "loeschen:klasse": "tsx src/cli/loeschen-klasse.ts",
+    "loeschen:kind": "tsx src/cli/loeschen-kind.ts",
+    "export:forschung": "tsx src/cli/export-forschung.ts",
+    "backup": "tsx src/cli/backup.ts",
+    "restore": "tsx src/cli/restore.ts",
+    "lasttest": "tsx scripts/lasttest.ts"
   },
   "dependencies": {
     "@fastify/cors": "^11.4.3",

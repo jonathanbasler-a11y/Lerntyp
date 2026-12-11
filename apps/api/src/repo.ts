@@ -1,5 +1,5 @@
 import type { EventEnvelope } from '@lerntyp/shared';
-import type { AntwortRow, Art, EreignisRow, KlasseRow, SitzungRow, TeilnehmerRow } from './types';
+import type { AntwortRow, Art, EreignisRow, ExportLogRow, KlasseRow, LoeschAusloeser, SitzungRow, TeilnehmerRow } from './types';
 
 /**
  * Repository-Schicht (03 §3.2): alle Datenbankzugriffe der API laufen hierüber.
@@ -32,6 +32,26 @@ export interface Repo {
   ereignisse(q: { sitzungIds: readonly string[]; alias?: string }): Promise<EreignisRow[]>;
   seqs(sitzungId: string, alias: string): Promise<number[]>;
   letzteAktivitaet(sitzungId: string): Promise<Map<string, string>>;
+
+  // ---- Betrieb und Datenlebenszyklus (03 §10, 04 §7) ----------------------
+
+  /** Wirft, wenn die Datenbank nicht antwortet (Health-Check). */
+  ping(): Promise<void>;
+  klassen(): Promise<KlasseRow[]>;
+  /** Klassen mit `loeschdatum <= heute` (JJJJ-MM-TT). */
+  faelligeKlassen(heute: string): Promise<KlasseRow[]>;
+
+  /** Einwilligende Kinder, alle Sitzungen der Klasse (nach Erstellung) und nur die Ereignisse der einwilligenden Kinder. */
+  forschungsDaten(klasseId: string): Promise<{ kinder: TeilnehmerRow[]; sitzungen: SitzungRow[]; ereignisse: EreignisRow[] }>;
+  /** Jüngster Stand der Daten einwilligender Kinder (Ereignis oder Einwilligung), `null` ohne Ereignisse. */
+  forschungsStand(klasseId: string): Promise<string | null>;
+  letzterExport(klasseId: string): Promise<string | null>;
+  schreibeExportLog(eintrag: Omit<ExportLogRow, 'id'>): Promise<void>;
+
+  /** Entfernt Klasse samt Sitzungen, Teilnehmern, Beitritten, Ereignissen und Antworten in einer Transaktion und protokolliert (ohne Alias). */
+  loescheKlasse(klasseId: string, p: { jetzt: string; ausgeloestDurch: LoeschAusloeser; ohneExport: boolean }): Promise<{ kinder: number; ereignisse: number } | null>;
+  /** Entfernt ein Kind (Teilnehmer, Beitritte, Ereignisse, Antworten) in einer Transaktion; `null`, wenn der Alias fehlt. */
+  loescheKind(klasseId: string, alias: string, p: { jetzt: string; ausgeloestDurch: LoeschAusloeser }): Promise<{ ereignisse: number } | null>;
 
   schliessen(): void;
 }

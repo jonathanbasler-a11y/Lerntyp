@@ -47,3 +47,29 @@ export interface AntwortRow {
   rt_ms: number;
   versuch: number;
 }
+
+export interface ExportLogRow {
+  id: string;
+  durch: string;
+  zeitpunkt: string;
+  klasse_id: string;
+  klasse_bezeichnung: string | null;
+  anzahl_kinder: number;
+  anzahl_ereignisse: number;
+  /** JSON-Text: Liste von `{ datei, sha256 }`. */
+  dateien: string;
+}
+
+export type LoeschAusloeser = 'job' | 'cli' | 'lehrkraft';
+
+export interface LoeschLogRow {
+  id: string;
+  zeitpunkt: string;
+  art: 'klasse' | 'kind';
+  klasse_id: string;
+  klasse_bezeichnung: string | null;
+  ausgeloest_durch: LoeschAusloeser;
+  ohne_export: number;
+  anzahl_kinder: number;
+  anzahl_ereignisse: number;
+}

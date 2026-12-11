@@ -3,6 +3,7 @@ import rateLimit from '@fastify/rate-limit';
 import Fastify, { type FastifyInstance, type FastifyReply, type FastifyRequest } from 'fastify';
 import { randomUUID } from 'node:crypto';
 import type { ServerResponse } from 'node:http';
+import type { Writable } from 'node:stream';
 import { z, ZodError } from 'zod';
 import { neuerSeed, parseEvent, payloadSchemaFor, rotationFuerBeitritt, type EventEnvelope } from '@lerntyp/shared';
 import { erzeugeToken, hashZugangscode, normalisiereCode, pruefeToken, pruefeZugangscode, zerlegeZugangscode, zufallsZeichen, type TokenInhalt } from './auth';
@@ -14,12 +15,15 @@ import { antwortAusEreignis, einzelprofil, klassenAuswertung, liveZeile, liveZei
 import type { Repo } from './repo';
 import { SqliteRepo } from './repo-sqlite';
 import { SICHERHEITS_HEADER } from './security';
+import { VERSION } from './version';
 import type { EreignisRow, SitzungRow } from './types';
 
 export interface AppOptionen {
   config?: Partial<Config>;
   repo?: Repo;
   inhalte?: Inhalte;
+  /** Ziel der Logzeilen (Standard: stdout); für Tests. */
+  logStream?: Writable;
 }
 
 export class HttpFehler extends Error {
@@ -74,7 +78,21 @@ export async function buildApp(opt: AppOptionen = {}): Promise<FastifyInstance> 
   const offeneStroeme = new Set<ServerResponse>();
   const jetzt = () => new Date().toISOString();
 
-  const app = Fastify({ logger: false, trustProxy: config.trustProxy, bodyLimit: 512 * 1024 });
+  // Logs ohne IP-Adressen (03 §8): nur Methode, Routenmuster (ohne Query und ohne Alias im Pfad), Status und Dauer.
+  // Fastifys Standard-Serializer würde remoteAddress und Host ausgeben; Header (x-forwarded-for, authorization) werden nie geloggt.
+  const logger =
+    config.logLevel === 'silent'
+      ? false
+      : {
+          level: config.logLevel,
+          base: null,
+          ...(opt.logStream ? { stream: opt.logStream } : {}),
+          serializers: {
+            req: (req: FastifyRequest) => ({ method: req.method, route: req.routeOptions?.url ?? '(keine Route)' }),
+            res: (res: { statusCode?: number }) => ({ statusCode: res.statusCode }),
+          },
+        };
+  const app = Fastify({ logger, trustProxy: config.trustProxy, bodyLimit: 512 * 1024 });
 
   // Sicherheits-Header an jeder Antwort (auch bei Fehlern, 404 und SSE).
   app.addHook('onRequest', async (_req, reply) => {
@@ -82,7 +100,7 @@ export async function buildApp(opt: AppOptionen = {}): Promise<FastifyInstance> 
     reply.header('cache-control', 'no-store');
   });
   if (config.corsOrigin) {
-    await app.register(cors, { origin: config.corsOrigin, methods: ['GET', 'POST', 'PATCH', 'OPTIONS'], allowedHeaders: ['authorization', 'content-type'] });
+    await app.register(cors, { origin: config.corsOrigin, methods: ['GET', 'POST', 'PATCH', 'DELETE', 'OPTIONS'], allowedHeaders: ['authorization', 'content-type'] });
   }
   await app.register(rateLimit, {
     global: true,
@@ -91,12 +109,13 @@ export async function buildApp(opt: AppOptionen = {}): Promise<FastifyInstance> 
     errorResponseBuilder: (_req, ctx) => ({ statusCode: 429, error: 'Too Many Requests', message: `Zu viele Anfragen. Bitte in ${Math.ceil(ctx.ttl / 1000)} Sekunden erneut versuchen.` }),
   });
 
-  app.setErrorHandler((err: Error & { statusCode?: number; validation?: unknown }, _req, reply) => {
+  app.setErrorHandler((err: Error & { statusCode?: number; validation?: unknown }, req, reply) => {
     if (err instanceof HttpFehler) return reply.code(err.status).send({ fehler: err.fehler, meldung: err.message, ...(err.details ? { details: err.details } : {}) });
     if (err instanceof ZodError) return reply.code(400).send({ fehler: 'ungueltige_anfrage', meldung: 'Die Anfrage ist ungültig.', details: issues(err) });
     const status = err.statusCode ?? 500;
     if (status === 429) return reply.code(429).send({ fehler: 'zu_viele_anfragen', meldung: err.message });
     if (status < 500) return reply.code(status).send({ fehler: 'ungueltige_anfrage', meldung: err.message });
+    req.log.error({ fehler: err.message }, 'Serverfehler');
     return reply.code(500).send({ fehler: 'serverfehler', meldung: 'Interner Fehler.' });
   });
   app.setNotFoundHandler((_req, reply) => reply.code(404).send({ fehler: 'nicht_gefunden', meldung: 'Unbekannter Pfad.' }));
@@ -140,7 +159,15 @@ export async function buildApp(opt: AppOptionen = {}): Promise<FastifyInstance> 
 
   // ---- Allgemein ----------------------------------------------------------
 
-  app.get('/api/health', async () => ({ status: 'ok' }));
+  // Health-Check mit Datenbankprüfung (`select 1`); ohne Kinderdaten, ohne Pfade.
+  app.get('/api/health', async (_req, reply) => {
+    try {
+      await repo.ping();
+      return { status: 'ok', db: 'ok', version: VERSION };
+    } catch {
+      return reply.code(503).send({ status: 'fehler', db: 'fehler', version: VERSION });
+    }
+  });
 
   // ---- Lehrkraft ----------------------------------------------------------
 
@@ -200,6 +227,16 @@ export async function buildApp(opt: AppOptionen = {}): Promise<FastifyInstance> 
     const { consent_research } = lies(z.object({ consent_research: z.boolean() }), req.body);
     if (!(await repo.setzeEinwilligung(t.k, alias, consent_research, jetzt()))) throw new HttpFehler(404, 'alias_unbekannt', 'Alias nicht gefunden.');
     return mitHinweis({ alias, consent_research });
+  });
+
+  // Widerruf/vorzeitige Löschung eines Kindes (03 §10, 04 §7): entfernt Teilnehmer, Beitritte, Ereignisse und Antworten.
+  // Danach ist der Alias unbekannt; ein Tablet mit Restdaten bekommt beim Upload 403 `fremder_alias`.
+  app.delete('/api/teilnehmer/:alias', async (req) => {
+    const t = lehrkraft(req);
+    const { alias } = lies(z.object({ alias: Alias }), req.params);
+    const r = await repo.loescheKind(t.k, alias, { jetzt: jetzt(), ausgeloestDurch: 'lehrkraft' });
+    if (!r) throw new HttpFehler(404, 'alias_unbekannt', 'Alias nicht gefunden.');
+    return mitHinweis({ alias, geloescht: true });
   });
 
   app.get('/api/cockpit/teilnehmer', async (req) => {

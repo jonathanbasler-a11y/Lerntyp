@@ -36,7 +36,7 @@ async function main(): Promise<void> {
   const n = Number(values.aliasse);
   if (values.loeschdatum && !/^\d{4}-\d{2}-\d{2}$/.test(values.loeschdatum)) throw new Error('--loeschdatum muss JJJJ-MM-TT sein');
   const repo = new SqliteRepo(oeffneDb(config.dbPath));
-  const r = await legeKlasseAn(repo, { name: values.name ?? null, aliasse: n, tiere: ladeInhalte(config.dataDir).tiere, schuljahr: values.schuljahr ?? null, loeschdatum: values.loeschdatum ?? null });
+  const r = await legeKlasseAn(repo, { name: values.name ?? null, aliasse: n, tiere: ladeInhalte(config.dataDir).tiere, schuljahr: values.schuljahr ?? null, loeschdatum: values.loeschdatum ?? config.schuljahresende });
   repo.schliessen();
   console.log(`Klasse ${values.name ?? r.klasseId} angelegt (Datenbank: ${config.dbPath}).`);
   console.log(`\nZugangscode der Lehrkraft (wird nur jetzt angezeigt, bitte sicher notieren):\n\n  ${r.zugangscode}\n`);

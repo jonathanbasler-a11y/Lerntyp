@@ -69,7 +69,7 @@ describe('klasse:anlegen', () => {
     const pfad = join(dir, 'm.sqlite');
     oeffneDb(pfad).close();
     const db = oeffneDb(pfad);
-    expect((db.prepare('SELECT COUNT(*) AS n FROM schema_migrationen').get() as { n: number }).n).toBe(1);
+    expect((db.prepare('SELECT COUNT(*) AS n FROM schema_migrationen').get() as { n: number }).n).toBe(readdirSync(new URL('../migrations/', import.meta.url)).filter((f) => f.endsWith('.sql')).length);
     db.close();
   });
 });

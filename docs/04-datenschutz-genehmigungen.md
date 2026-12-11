@@ -78,6 +78,36 @@ Verwandte Dokumente: [01-konzept.md](01-konzept.md) · [02-lerndetektive-experim
 | Forschungsexport (CSV) | nur einwilligende Kinder; zufällige Forschungs-ID statt Alias, Export vor der Serverlöschung | Auswertung (R4, Aug–Okt 2027, nur anonymer Export) | gesicherter Speicher der Partner-PH | mit Vernichtung der Papierlisten zum Schuljahresende anonym |
 | Demo-/Mock-Daten | keiner | Prototyp, Review | GitHub Pages / Vercel | beliebig |
 
+### Abgleich mit Implementierung (P5)
+
+Stand: Migrationen `001_init.sql`, `002_lebenszyklus.sql` und API (`apps/api`). Die Tabelle oben bleibt unverändert; Abweichungen stehen unten.
+
+| Tabelle.Feld (Migration) | Inhalt | Zweck | Löschregel |
+|---|---|---|---|
+| `klasse`: `id`, `name_intern`, `schuljahr`, `erstellt_am` | Klassen-ID, nicht personenbezogene Bezeichnung („4a“), Schuljahr | Organisation | Löschjob/CLI nach `loeschdatum` bzw. vorzeitig |
+| `klasse.zugangscode_hash` | scrypt-Hash des Lehrkraft-Zugangscodes (Klartext nie gespeichert) | Anmeldung Cockpit | mit der Klasse |
+| `klasse.loeschdatum` | Löschdatum (Standard `LERNTYP_SCHULJAHRESENDE`; Datum zu verifizieren (R0)) | Steuerung des Löschjobs | mit der Klasse |
+| `sitzung`: `id`, `klasse_id`, `code`, `art`, `bezug_sitzung_id`, `freigabe`, `join_zaehler`, `erstellt_am` | Stunden, Sitzungscode, Freigabestand, Beitrittszähler | Ablauf, Rotation neuer Teilnehmer | mit der Klasse (Kaskade) |
+| `teilnehmer`: `id`, `klasse_id`, `alias`, `erstellt_am` | Alias (Pseudonym); **kein Namensfeld** | Anmeldung, Zuordnung | mit der Klasse bzw. einzeln bei Widerruf |
+| `teilnehmer.rotation`, `teilnehmer.seed` | Rotationsgruppe `ROT1`–`ROT3`, Zufalls-Seed der Itemreihenfolge | Versuchsdesign | wie Teilnehmer; der Export lässt `seed` weg |
+| `teilnehmer.consent_research`, `consent_gesetzt_am` | Einwilligungsflag, Zeitpunkt der Setzung | Steuerung des Forschungsexports | wie Teilnehmer |
+| `beitritt`: `sitzung_id`, `teilnehmer_id`, `beigetreten_am` | Beitritt eines Kindes zu einer Sitzung | Cockpit (Anwesenheit), Resume | Kaskade |
+| `ereignis`: alle Felder inkl. `teilnehmer_alias`, `payload`, `zeitstempel`, `client_seq`, `empfangen_am` | Ereignisse laut 03 §4.4 (Antworten, Prozessdaten, Hilfe, Pause); `payload` ≤ 4 KB, kein Freitext | Lernprofil, Experiment, Forschung | Kaskade bzw. Löschung des Kindes |
+| `antwort`: alle Felder | abgeleitete Sicht der Antwort-Ereignisse (Item, Bedingung, Test, korrekt, Reaktionszeit, Versuch) | Auswertung | Kaskade bzw. Löschung des Kindes |
+| `export_log`: `durch`, `zeitpunkt`, `klasse_id`, `klasse_bezeichnung`, Anzahlen, `dateien` (Dateiname + SHA-256) | Protokoll jedes Forschungsexports | Nachweis wer/wann/Umfang | **bleibt** nach Klassenlöschung (kein Fremdschlüssel); enthält keine Aliasse oder Kinderdaten |
+| `loesch_log`: `zeitpunkt`, `art`, `klasse_id`, `klasse_bezeichnung`, `ausgeloest_durch`, `ohne_export`, Anzahlen | Protokoll jeder Löschung | Nachweis der Löschung | **bleibt**; keine Aliasse oder Kinderdaten |
+| `schema_migrationen` | angewendete Migrationen | Betrieb | bleibt (keine Personendaten) |
+
+**Abweichungen und Ergänzungen gegenüber der Tabelle oben (nicht stillschweigend geändert):**
+
+1. **Berechnetes Lernprofil:** Die Tabelle oben sagt „Server-DB (berechnet)“. Es gibt **keine Profiltabelle**; das Profil wird bei Abruf (`GET /api/cockpit/profil/:alias`) aus den Ereignissen berechnet und nicht gespeichert. Es entfällt mit den Ereignissen.
+2. **Nicht im Datenkatalog:** `rotation`, `seed`, `join_zaehler`, `consent_gesetzt_am`, `beitritt` und `empfangen_am` sind pseudonyme technische Felder und gehören in den Katalog; `seed` und `rotation` erlauben zusammen mit den Ereignissen keine Identifikation, `seed` wird aber im Export weggelassen (siehe §7).
+3. **`export_log.durch`** enthält den **Namen bzw. die Kennung der ausführenden Person** (CLI-Parameter `--durch`) und ist damit ein personenbezogenes Datum der Betreiber/Forschenden, nicht von Kindern. Es bleibt bewusst nach der Klassenlöschung als Nachweis bestehen; Aufbewahrungsdauer dieser Protokolle ist nicht festgelegt: zu verifizieren (R0). Gleiches gilt für `klasse_bezeichnung` (z. B. „4a“; in kleinen Schulen mit anderen Angaben kombinierbar).
+4. **Sicherungen** (SQLite-Dateien im Volume `backups`) enthalten alle Tabellen und werden im Katalog oben nicht aufgeführt. Gelöschte Daten bleiben bis zu `LERNTYP_BACKUP_TAGE` Tage (Standard 7) in Sicherungen (siehe §7).
+5. **IP-Adresse:** Die Anwendung speichert keine IP-Adresse in Tabellen. Fastify-Logs enthalten keine IPs; der Caddy-Zugriffslog ist aus, der Betriebslog kürzt IPs (`deploy/Caddyfile`). IPs liegen nur flüchtig im Arbeitsspeicher der Rate-Limits der API. Frist und Zulässigkeit dennoch zu verifizieren (R0); Host-/Firewall-Logs des Hosters sind nicht Teil der Anwendung.
+6. **Lehrkraft-Zugangscode:** gespeichert ist nur der Hash; die Aussage „kein Lehrkraft-Konto“ stimmt mit der Implementierung überein.
+7. **Tablet (IndexedDB):** nicht Teil der Server-DB und nicht in diesem Abgleich geprüft.
+
 **Warum EU-Hosting im Pilot:** Jeder Seitenaufruf überträgt die IP-Adresse des Schul-Tablets an den Hoster. GitHub und Vercel sind US-Unternehmen; LfDI BW ist bei US-Clouddiensten an Schulen streng (Dossier §5.2, Beispiel Microsoft 365). Deshalb gilt:
 - **Demo/Prototyp:** GitHub Pages oder Vercel, **nur Mock-Daten**, keine echten Kinderdaten, kein Einsatz im Unterricht mit Klassen.
 - **Pilot (R2/R3):** Hosting-Stufe 2 muss bereits **vor R2** (Usability-Pilot mit echten Kindern, früh/mitte März 2027) live sein: Frontend **und** API/DB bei einem deutschen/EU-Hoster mit AVV oder auf einem Server des Schulträgers (siehe [03-architektur.md](03-architektur.md)). Ob das EU-US Data Privacy Framework für den Schulkontext in BW ausreichen würde, wird bewusst nicht geprüft; wir vermeiden die Frage durch EU-Hosting.
@@ -206,17 +236,17 @@ Hinweise zur Phasenzuordnung:
 - [ ] Ob ein vom Land/LfDI BW bereitgestelltes Muster zu verwenden ist: zu verifizieren (R0)
 
 ### 6.6 TOM-Übersicht (Art. 32 DSGVO)
-| Bereich | Maßnahme |
-|---|---|
-| Pseudonymisierung | Alias statt Name; zweite Forschungs-ID im Export; Alias↔Name nur auf Papier |
-| Verschlüsselung | TLS für alle Verbindungen; Verschlüsselung der DB/Backups at rest |
-| Zugriff | Lehrkraft sieht nur eigene Klassen; Forschungsexport nur durch berechtigte Projektrolle; Lehrkraft-Zugangscode je Klasse (kein Lehrkraft-Konto im Pilot); starke Passwörter/ggf. 2FA für Betriebs- und Admin-Zugänge |
-| Shared iPad | Lokale IndexedDB-Warteschlange nach Sync und beim Abmelden löschen; keine Daten im iCloud-Backup (Dossier §5.2) |
-| Keine Dritten | Keine Analytics, keine Tracking-SDKs, keine externen Schriften/CDNs; CSP blockiert externe Requests |
-| Protokollierung | Minimale Server-Logs, IP gekürzt oder kurze Frist; Zugriffsprotokoll für Exporte |
-| Verfügbarkeit | Regelmäßige verschlüsselte Backups beim EU-Hoster; Wiederherstellung getestet |
-| Löschung | Automatischer Job zum Schuljahresende; Widerrufs-Löschung binnen festgelegter Frist |
-| Organisation | Verpflichtung auf Vertraulichkeit; Pannen-Meldeweg an Schule |
+| Bereich | Maßnahme (Soll) | umgesetzt (P3/P5) | bleibt Host/Organisation |
+|---|---|---|---|
+| Pseudonymisierung | Alias statt Name; zweite Forschungs-ID im Export; Alias↔Name nur auf Papier | Kein Namensfeld im Datenmodell; Forschungs-ID je Export zufällig (`crypto.randomUUID`), Zuordnung nicht gespeichert; `seed` im Export weggelassen | Papierliste bei der Lehrkraft; Vernichtung zum Schuljahresende |
+| Verschlüsselung | TLS für alle Verbindungen; Verschlüsselung der DB/Backups at rest | TLS über Caddy (automatisches HTTPS, `deploy/eu-host.md`); die Anwendung verschlüsselt DB und Sicherungen **nicht** (Sicherungsdateien Rechte 0600) | Festplatten-/Volumenverschlüsselung, verschlüsselte Offsite-Kopie (`deploy/eu-host.md` §8); ob das genügt: zu verifizieren (R0) |
+| Zugriff | Lehrkraft sieht nur eigene Klassen; Export nur durch berechtigte Projektrolle; Zugangscode je Klasse; starke Passwörter/ggf. 2FA für Betriebszugänge | Zugangscode nur als scrypt-Hash gespeichert; kurzlebige HMAC-Tokens (Lehrkraft 8 h, Kind 12 h); Rollenprüfung je Route; Rate-Limits (Anmeldung pro IP, Beitritt pro IP+Alias, Ereignisse pro Token); Export/Löschung nur per CLI auf dem Server | Zugang zum Server (SSH-Schlüssel, benannte Personen), Auswahl der „berechtigten Projektrolle“, Übergabe des Zugangscodes |
+| Shared iPad | Lokale IndexedDB-Warteschlange nach Sync und beim Abmelden löschen; keine Daten im iCloud-Backup | (Client, P3/P4; nicht Teil dieser Zeile) | MDM-Konfiguration, Echtgerätetest: zu verifizieren (R0) |
+| Keine Dritten | Keine Analytics, keine Tracking-SDKs, keine externen Schriften/CDNs; CSP blockiert externe Requests | Strikte CSP (Caddy und API), keine ausgehenden Requests der API, keine externen Schriften | Netzwerk-Test gegen den gehosteten Live-Build |
+| Protokollierung | Minimale Server-Logs, IP gekürzt oder kurze Frist; Zugriffsprotokoll für Exporte | Anwendungslogs ohne IP, ohne Header und Query, ohne Aliasse im Pfad; Caddy-Zugriffslog aus; Betriebslog kürzt IPs; `export_log` (wer/wann/Umfang/SHA-256) und `loesch_log` (wann/Auslöser/Anzahlen, ohne Kinderdaten) | Aufbewahrungsdauer der Protokolle und Docker-Logs: zu verifizieren (R0); Logs des Hosters |
+| Verfügbarkeit | Regelmäßige verschlüsselte Backups beim EU-Hoster; Wiederherstellung getestet | Tägliche SQLite-Online-Sicherung im API-Prozess, Aufbewahrung `LERNTYP_BACKUP_TAGE` Tage (Standard 7); Restore-CLI mit Integritätsprüfung; Restore-Test automatisiert; `/api/health` mit DB-Prüfung und Docker-Healthcheck | Verschlüsselung und Standort der Sicherungen, Offsite-Kopie, Restore-Test auf dem echten Host |
+| Löschung | Automatischer Job zum Schuljahresende; Widerrufs-Löschung binnen festgelegter Frist | Löschjob (täglich im API-Prozess und per CLI) nach `loeschdatum`; verweigert ohne Export (`--ohne-export` wird protokolliert); Löschung je Kind (Lehrkraft-Endpunkt, CLI) wirkt sofort | Löschtermin und Frist für den Widerruf: zu verifizieren (R0); Papierlisten; Sicherungen laufen nach `LERNTYP_BACKUP_TAGE` Tagen aus |
+| Organisation | Verpflichtung auf Vertraulichkeit; Pannen-Meldeweg an Schule | – | AVV (Art. 28), Verpflichtung, Pannen-Meldeweg, Berechtigungskonzept: vollständig offen |
 
 ---
 
@@ -228,7 +258,17 @@ Hinweise zur Phasenzuordnung:
 | **Forschungsexport** (vor der Serverlöschung, nach den letzten verzögerten Tests aus R3) | Der Export enthält nur Kinder mit `consent_research = true` und ersetzt den Alias zum Exportzeitpunkt durch eine zufällige Forschungs-ID. | Projektleitung |
 | **Schuljahresende** (Datum zu verifizieren (R0)) | Alle Serverdaten (alle Klassen, Sitzungen, Ereignisse, Profile, Backups) werden gelöscht; die letzten verzögerten Tests aus R3 müssen vorher abgeschlossen sein. Lehrkräfte vernichten die Papierlisten Alias↔Name; ab dann sind die Forschungsdaten anonym. | Server-Job; Lehrkraft |
 | **Widerruf der Einwilligung** | Möglich bis zur Vernichtung der Papierlisten am Schuljahresende: `consent_research → false`; Serverdaten des Alias werden gelöscht, ein bereits erfolgter Export zur Forschungs-ID wird gelöscht (Zuordnung getrennt vom Export bis Schuljahresende; zu verifizieren (R0)). Schulische Nutzung (Spur A) läuft weiter. | Lehrkraft → Projektleitung; Frist festlegen (zu verifizieren (R0)) |
+| **Löschjob (umgesetzt, P5)** | Jede Klasse hat ein `loeschdatum` (Standard `LERNTYP_SCHULJAHRESENDE`, überschreibbar beim Anlegen). Der Tageslauf im API-Prozess (einmal je UTC-Kalendertag) und `npm run loeschen:faellige` löschen alle Klassen mit `loeschdatum` ≤ heute in einer Transaktion (Klasse, Sitzungen, Teilnehmer, Beitritte, Ereignisse, Antworten). Der Job **verweigert** Klassen mit einwilligenden Kindern, deren Daten noch in keinem Export stehen; nur ausdrücklich mit `--ohne-export` (im `loesch_log` vermerkt, der automatische Lauf nutzt es nie). | Server-Job; Projektleitung (CLI) |
+| **Vorzeitige Löschung (umgesetzt, P5)** | Je Klasse (`loeschen:klasse`, gleiche Export-Sperre) und je Kind (`loeschen:kind` bzw. `DELETE /api/teilnehmer/:alias`, ohne Export-Sperre, ein Widerruf muss immer wirken). Jede Löschung steht im `loesch_log` (ohne Aliasse). | Lehrkraft / Projektleitung |
 | **Auswertung R4** (Aug. – Okt. 2027) | Arbeitet ausschließlich mit dem anonymen Export; Prüfung, ob kleine Klassen + Prozessdaten Re-Identifikation erlauben (ggf. Vergröberung). Aufbewahrung nach Regeln guter wiss. Praxis (Frist zu verifizieren (R0)). | Partner-PH |
+
+**Umsetzung und ehrliche Grenzen (P5).**
+
+- **(a) Widerruf nach dem Forschungsexport.** Die Zuordnung Alias ↔ Forschungs-ID wird nie gespeichert (so ist der Export von den Aliassen getrennt). Folge: Ein späterer Widerruf kann in der **bereits exportierten Datei** nicht gezielt ein Kind treffen. Vorgehen: (1) Kind auf dem Server löschen (`loeschen:kind` bzw. Lehrkraft-Endpunkt); (2) die Klasse **neu exportieren** (neue Forschungs-IDs, das Kind ist nicht mehr enthalten); (3) die **vorherige Exportdatei vernichten** (auch Kopien bei der Partner-PH); (4) den Vorgang festhalten (`export_log` des neuen Exports, Vermerk zur Vernichtung des alten). Ob dieses Vorgehen rechtlich ausreicht (u. a. ob der erneute Export und die Vernichtung genügen, Frist): zu verifizieren (R0). Dieses Vorgehen ersetzt die frühere Formulierung „ein bereits erfolgter Export zur Forschungs-ID wird gelöscht“ in der Tabelle oben, weil sie ohne gespeicherte Zuordnung nicht umsetzbar ist; die Zuordnung „getrennt vom Export bis Schuljahresende“ wird **nicht** aufbewahrt.
+- **(b) Sicherungen.** Gelöschte Daten bleiben in den Datenbank-Sicherungen, bis diese nach `LERNTYP_BACKUP_TAGE` Tagen (Standard **7**) entfernt werden. Das ist die **dokumentierte Backup-Frist**; „Alle Serverdaten (… Backups) werden gelöscht“ gilt damit erst nach dieser Frist. Gleiches gilt für Offsite-Kopien und Snapshots des Hosters (`deploy/eu-host.md` §8). Die Frist ist mit dem Datenschutzbeauftragten abzustimmen: zu verifizieren (R0). Nach einem Restore sind gelöschte Daten wieder vorhanden; die Löschungen sind dann erneut auszuführen.
+- **(c) Exportinhalt.** Der Export lässt den `seed` weg (er würde Exporte verknüpfen und ist für die Auswertung nicht nötig) und enthält stattdessen `sitzung_nr` (laufende Nummer der Sitzung der Klasse, statt Sitzungs-ID oder Datum). Zeitangaben sind relativ zum Sitzungsbeginn (`relative_ms`); keine Aliasse, keine IDs, keine absoluten Zeitstempel. Ob kleine Klassen mit Prozessdaten dennoch re-identifizierbar sind, bleibt eine Prüfung in R4 (siehe oben).
+- **Protokolle** (`export_log`, `loesch_log`) bleiben nach der Löschung bestehen; Aufbewahrungsdauer: zu verifizieren (R0).
+- **Reihenfolge am Schuljahresende:** letzte verzögerte Tests → Export → Löschung → Papierlisten vernichten (`deploy/eu-host.md` §10).
 
 **Betroffenenrechte (Art. 15–21 DSGVO).**
 - **Auskunft, Berichtigung, Löschung** laufen **über die Schule**, weil nur dort Alias und Name zusammengeführt werden können. Der Betreiber unterstützt als Auftragsverarbeiter (Export aller Daten zu einem Alias, Löschung eines Alias).

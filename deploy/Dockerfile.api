@@ -17,8 +17,8 @@ COPY package.json package-lock.json tsconfig.base.json ./
 COPY packages/shared ./packages/shared
 COPY apps/api ./apps/api
 COPY data ./data
-RUN mkdir -p /data && chown node:node /data
-VOLUME /data
+RUN mkdir -p /data /backups && chown node:node /data /backups
+VOLUME ["/data", "/backups"]
 USER node
 WORKDIR /app/apps/api
 EXPOSE 3000
