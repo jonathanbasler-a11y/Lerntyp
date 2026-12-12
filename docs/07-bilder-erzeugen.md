@@ -34,6 +34,17 @@ Die 120 Bilder entstehen auf deinem PC mit deinem lokalen ComfyUI (SDXL Base 1.0
 
    Dann pushen. `npm run validate:data` prüft, dass jede in `bilder.json` gelistete ID eine Datei hat.
 
+## Einzelne Bilder neu erzeugen
+Beispiel: die 15 Bilder aus der Bildprüfung 2026-12 (`docs/research/bildpruefung-2026-12.md`). Die Prompts sind in `art/lerndetektive-prompts.json` schon angepasst; die IDs stehen in `art/neu-erzeugen-2026-12.txt` (nur zum Kopieren, kein Skript liest die Datei).
+1. ComfyUI wie oben starten, dann je Bild drei Kandidaten erzeugen:
+   `npm run bilder:erzeugen -- --ids bruecke handschuh puppe glocke schaukel tafel wolke brot gurke mond stern krone teller flasche uhr --ausgabe art/kandidaten --kandidaten 3`
+   Das schreibt `art/kandidaten/<id>__<seed>.png` (Seed, Seed+1, Seed+2; ohne `--ausgabe` landen sie in `art/ausgabe/`, dann dort aussortieren).
+2. Den besten Kandidaten je Bild nach `art/ausgabe/<id>.png` kopieren (umbenennen, ohne `__<seed>`). Wenn die Seed von der festen Seed abweicht, sie als Feld `"seed"` beim Item in `art/lerndetektive-prompts.json` eintragen, damit das Bild reproduzierbar bleibt.
+3. `npm run bilder:hintergrund -- art/ausgabe`, dann `npm run bilder:konvertieren -- art/ausgabe`, dann `npm run bilder:pruefen`.
+4. Committen: nur `apps/web/public/bilder/*.webp` und `data/lerndetektive/bilder.json` (plus `art/lerndetektive-prompts.json`, falls Seeds ergänzt wurden).
+
+Alternative: In einer lokalen Claude-Code-Sitzung mit dem game-art-pipeline-Skill sagen „Erzeuge die Bilder aus `art/neu-erzeugen-2026-12.txt` mit je 3 Kandidaten und zeige sie mir“; Claude nutzt dasselbe Skript.
+
 ## Fremdbilder (Ausnahme für einzelne Items)
 Wenn ein Item trotz mehrerer Runden nicht gelingt, darf es ein Fremdbild bekommen. Die Bedingungen stehen in [02](02-lerndetektive-experiment.md) §5.1. Ablauf:
 1. Bild mit passender Lizenz suchen (z. B. Openclipart, Pixabay, Wikimedia Commons, OpenMoji). Lizenzseite prüfen; NC und ND scheiden aus.
