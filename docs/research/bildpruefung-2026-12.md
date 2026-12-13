@@ -27,3 +27,35 @@ Keines der 120 Bilder enthält erkennbare Buchstaben oder Zahlen. Personen (echt
 Hinweis: Die Vorschläge nutzen bewusst „plain white background“ und „one single“, wie die übrigen Prompts. Seeds pro Bild beibehalten oder um 1 erhöhen, wenn die Komposition gleich bleibt.
 
 ohne Befund: 105 Bilder
+
+## Nachprüfung (2026-12-13)
+
+Geprüft wurden die 15 neu erzeugten Bilder aus Commit `a9ce3ac` im Vergleich zum vorherigen Stand. Technisch ist alles in Ordnung: `npm run bilder:pruefen` meldet 120 von 120 Bildern gültig.
+
+| ID | Wort | Status | Bemerkung |
+|---|---|---|---|
+| bruecke | Brücke | ✅ | Ohne Landschaft. Nur Strichzeichnung, also etwas anders im Stil als die übrigen Bilder; das ist hinnehmbar. |
+| handschuh | Handschuh | ✅ | Roter Strickhandschuh, wirkt nicht mehr wie eine Hand. |
+| puppe | Puppe | ✅ (Hinweis) | Hat weiter ein Gesicht. Bei einer Puppe gehört das dazu, und sie wirkt jetzt klar wie ein Spielzeug, nicht wie eine Person. Im Benennungstest beobachten. |
+| glocke | Glocke | ✅ (Hinweis) | Glocke an einem Ständer statt einer Handglocke, aber eindeutig eine Glocke. |
+| schaukel | Schaukel | ✅ | Ohne Krakel-Hintergrund. |
+| tafel | Tafel | ❌ | Lehnt auf einem grünen Bodenstreifen vor einer grauen Wand: Der Hintergrund ist nicht schlicht. Die Tafel könnte als „Bild“ oder „Rahmen“ gelesen werden. |
+| wolke | Wolke | ✅ | Ohne Gesicht, gräulich. |
+| brot | Brot | ✅ | Langer Laib, kein Brötchen mehr. |
+| gurke | Gurke | ✅ | Ohne Blätter. |
+| mond | Mond | ✅ (Hinweis) | Grauer Verlaufshintergrund; er hilft aber, die Sichel von der Banane zu unterscheiden. |
+| stern | Stern | ❌ | **Sechs Zacken** statt fünf. Erinnert an einen Davidstern, und religiöse Symbole sollten im Material nicht vorkommen. |
+| krone | Krone | ✅ | Ohne Ornamentkreis. |
+| teller | Teller | ✅ | Blauer Rand, gut erkennbar. |
+| flasche | Flasche | ✅ | Ganz sichtbar, mit Korken, ohne Streifenhintergrund. |
+| uhr | Uhr | ✅ | Ohne Baumring-Muster, ohne Ziffern. |
+
+### Noch neu zu erzeugen (2 Bilder)
+
+| ID | Neuer Prompt | Zusätzlich in `nicht` |
+|---|---|---|
+| tafel | `a green school chalkboard with a thin light wooden frame, hanging flat on nothing, front view, centered` | floor, wall, shadow, easel, stand, perspective, writing |
+| stern | `one single bright yellow star with exactly five points, flat, thin dark outline, centered` | six points, hexagram, star of david, circle, rays, sparkles |
+
+Befehl für die lokale Sitzung (je 4 Kandidaten):
+`npm run bilder:erzeugen -- --ids tafel stern --ausgabe art/kandidaten --kandidaten 4`

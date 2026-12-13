@@ -365,8 +365,7 @@
       "id": "tafel",
       "wort": "Tafel",
       "set": "B",
-      "prompt": "a blank dark green chalkboard with a thin light wooden frame, a single flat rectangle object, front view, empty white space around it",
-      "seed": 20261128,
+      "prompt": "a green school chalkboard with a thin light wooden frame, hanging flat on nothing, front view, centered",
       "nicht": [
         "text",
         "letters",
@@ -382,9 +381,11 @@
         "classroom",
         "furniture",
         "cabinet",
-        "wood paneling"
+        "wood paneling",
+        "shadow",
+        "perspective"
       ],
-      "hinweis": "Neu 2026-12: hängende Tafel statt Staffelei, ohne Boden. Die Tafel muss völlig leer sein Runde 2: nur die Tafel, ohne Wand, Raum oder Möbel."
+      "hinweis": "Neu 2026-12: hängende Tafel statt Staffelei, ohne Boden. Die Tafel muss völlig leer sein Runde 2: nur die Tafel, ohne Wand, Raum oder Möbel. | Nachprüfung 2026-12-13: ohne Boden/Wand, frontal"
     },
     {
       "id": "wolke",
@@ -1665,8 +1666,7 @@
       "id": "stern",
       "wort": "Stern",
       "set": "E",
-      "prompt": "one single yellow five-pointed star with a thin dark outline",
-      "seed": 20261129,
+      "prompt": "one single bright yellow star with exactly five points, flat, thin dark outline, centered",
       "nicht": [
         "text",
         "letters",
@@ -1675,9 +1675,12 @@
         "sky",
         "circle",
         "rays",
-        "sparkles"
+        "sparkles",
+        "six points",
+        "hexagram",
+        "star of david"
       ],
-      "hinweis": "Neu 2026-12: ohne Kreis und Strahlen um den Stern"
+      "hinweis": "Neu 2026-12: ohne Kreis und Strahlen um den Stern | Nachprüfung 2026-12-13: nur fünf Zacken (kein Hexagramm)"
     },
     {
       "id": "saege",
