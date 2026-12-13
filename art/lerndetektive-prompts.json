@@ -365,27 +365,26 @@
       "id": "tafel",
       "wort": "Tafel",
       "set": "B",
-      "prompt": "a green school chalkboard with a thin light wooden frame, hanging flat on nothing, front view, centered",
+      "prompt": "a blank flat rectangular green blackboard with a thin light wooden frame, straight front view, flat 2D icon, nothing around it",
+      "seed": 20261130,
       "nicht": [
         "text",
         "letters",
         "numbers",
         "people",
         "writing",
-        "chalk text",
         "easel",
         "stand",
         "floor",
         "wall",
-        "room",
-        "classroom",
         "furniture",
-        "cabinet",
-        "wood paneling",
-        "shadow",
-        "perspective"
+        "perspective",
+        "shelf",
+        "plants",
+        "decorations",
+        "leaves"
       ],
-      "hinweis": "Neu 2026-12: hängende Tafel statt Staffelei, ohne Boden. Die Tafel muss völlig leer sein Runde 2: nur die Tafel, ohne Wand, Raum oder Möbel. | Nachprüfung 2026-12-13: ohne Boden/Wand, frontal"
+      "hinweis": "Neu 2026-12: hängende Tafel statt Staffelei, ohne Boden. Die Tafel muss völlig leer sein Runde 2: nur die Tafel, ohne Wand, Raum oder Möbel. | Nachprüfung 2026-12-13: ohne Boden/Wand, frontal | Runde 2 (2026-12-13): als flaches Symbol, kürzere nicht-Liste (lange Listen machten den Hintergrund unruhig)"
     },
     {
       "id": "wolke",
@@ -1666,21 +1665,26 @@
       "id": "stern",
       "wort": "Stern",
       "set": "E",
-      "prompt": "one single bright yellow star with exactly five points, flat, thin dark outline, centered",
+      "prompt": "a simple flat yellow five-pointed star shape, solid color fill, bold dark outline, flat 2D vector icon",
+      "seed": 20261127,
       "nicht": [
         "text",
         "letters",
         "numbers",
         "people",
-        "sky",
         "circle",
         "rays",
         "sparkles",
         "six points",
         "hexagram",
-        "star of david"
+        "star of david",
+        "face",
+        "eyes",
+        "smile",
+        "lines",
+        "pattern"
       ],
-      "hinweis": "Neu 2026-12: ohne Kreis und Strahlen um den Stern | Nachprüfung 2026-12-13: nur fünf Zacken (kein Hexagramm)"
+      "hinweis": "Neu 2026-12: ohne Kreis und Strahlen um den Stern | Nachprüfung 2026-12-13: nur fünf Zacken (kein Hexagramm) | Runde 2 (2026-12-13): als flaches Symbol, ohne Gesicht und Linienmuster"
     },
     {
       "id": "saege",
