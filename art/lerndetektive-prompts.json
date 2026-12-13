@@ -29,7 +29,8 @@
       "id": "bruecke",
       "wort": "Brücke",
       "set": "A",
-      "prompt": "a small stone bridge with one round arch, seen from the side",
+      "prompt": "a small grey stone arch bridge as a single cut-out object, simple flat shape, floating on empty white, nothing under or around it",
+      "seed": 20261127,
       "nicht": [
         "text",
         "letters",
@@ -39,9 +40,15 @@
         "landscape",
         "river",
         "water",
-        "trees"
+        "trees",
+        "grass",
+        "rocks",
+        "bushes",
+        "sky",
+        "reflection",
+        "ground"
       ],
-      "hinweis": "Neu 2026-12: nur die Brücke, keine Flusslandschaft"
+      "hinweis": "Neu 2026-12: nur die Brücke, keine Flusslandschaft Runde 2: als freigestellter Gegenstand, weil SDXL sonst immer den Fluss dazumalt."
     },
     {
       "id": "buch",
@@ -116,6 +123,7 @@
       "wort": "Handschuh",
       "set": "A",
       "prompt": "one single knitted wool glove in plain solid red, five fingers, lying flat, plain palm without pattern",
+      "seed": 20261129,
       "nicht": [
         "text",
         "letters",
@@ -146,7 +154,8 @@
       "id": "puppe",
       "wort": "Puppe",
       "set": "A",
-      "prompt": "a cloth rag doll toy with yellow yarn hair, simple button eyes only, no mouth, sitting",
+      "prompt": "a simple cloth rag doll toy with yellow yarn hair and a blue dress, two black button eyes and nothing else on the face, no mouth, no nose, sitting",
+      "seed": 20261128,
       "nicht": [
         "text",
         "letters",
@@ -158,9 +167,13 @@
         "person",
         "face details",
         "cheeks",
-        "mouth"
+        "mouth",
+        "nose",
+        "smile",
+        "lips",
+        "realistic face"
       ],
-      "hinweis": "Neu 2026-12: nur Knopfaugen, kein Gesicht mit Wangen (wirkte wie eine Person)"
+      "hinweis": "Neu 2026-12: nur Knopfaugen, kein Gesicht mit Wangen (wirkte wie eine Person) Runde 2: nur zwei Knopfaugen."
     },
     {
       "id": "tasse",
@@ -234,7 +247,8 @@
       "id": "brot",
       "wort": "Brot",
       "set": "B",
-      "prompt": "a long whole loaf of bread with a golden crust and a few diagonal cuts on top, side view",
+      "prompt": "one single long whole loaf of German farmhouse bread with a golden brown crust and three diagonal cuts on top, side view",
+      "seed": 20261129,
       "nicht": [
         "text",
         "letters",
@@ -244,9 +258,14 @@
         "knife",
         "plate",
         "bread roll",
-        "round bun"
+        "round bun",
+        "crumbs",
+        "pieces",
+        "many",
+        "toast",
+        "sandwich loaf"
       ],
-      "hinweis": "Neu 2026-12: langer Laib statt Brötchen (BW: Weckle)"
+      "hinweis": "Neu 2026-12: langer Laib statt Brötchen (BW: Weckle) Runde 2: ganzer langer Laib ohne Krümel."
     },
     {
       "id": "ente",
@@ -266,7 +285,8 @@
       "id": "glocke",
       "wort": "Glocke",
       "set": "B",
-      "prompt": "one single golden hand bell with a small clapper, hanging alone",
+      "prompt": "one single golden school hand bell with a short wooden handle on top, standing upright",
+      "seed": 20261128,
       "nicht": [
         "text",
         "letters",
@@ -275,9 +295,16 @@
         "church",
         "frame",
         "pipes",
-        "sparkles"
+        "sparkles",
+        "hook",
+        "chain",
+        "bracket",
+        "rope",
+        "hanger",
+        "ribbon",
+        "splashes"
       ],
-      "hinweis": "Neu 2026-12: einzelne Handglocke ohne Gestänge und Funkeln"
+      "hinweis": "Neu 2026-12: einzelne Handglocke ohne Gestänge und Funkeln Runde 2: stehende Handglocke mit Holzgriff, ohne Aufhängung."
     },
     {
       "id": "jacke",
@@ -310,6 +337,7 @@
       "wort": "Schaukel",
       "set": "B",
       "prompt": "one single wooden playground swing with a plank seat on two ropes, hanging from a simple wooden frame",
+      "seed": 20261129,
       "nicht": [
         "text",
         "letters",
@@ -337,7 +365,8 @@
       "id": "tafel",
       "wort": "Tafel",
       "set": "B",
-      "prompt": "a large empty green school chalkboard in a plain brown wooden frame, front view, hanging",
+      "prompt": "a blank dark green chalkboard with a thin light wooden frame, a single flat rectangle object, front view, empty white space around it",
+      "seed": 20261128,
       "nicht": [
         "text",
         "letters",
@@ -347,15 +376,22 @@
         "chalk text",
         "easel",
         "stand",
-        "floor"
+        "floor",
+        "wall",
+        "room",
+        "classroom",
+        "furniture",
+        "cabinet",
+        "wood paneling"
       ],
-      "hinweis": "Neu 2026-12: hängende Tafel statt Staffelei, ohne Boden. Die Tafel muss völlig leer sein"
+      "hinweis": "Neu 2026-12: hängende Tafel statt Staffelei, ohne Boden. Die Tafel muss völlig leer sein Runde 2: nur die Tafel, ohne Wand, Raum oder Möbel."
     },
     {
       "id": "wolke",
       "wort": "Wolke",
       "set": "B",
       "prompt": "a white fluffy cloud with a clear soft grey outline",
+      "seed": 20261128,
       "nicht": [
         "text",
         "letters",
@@ -640,7 +676,7 @@
       "wort": "Flasche",
       "set": "D",
       "prompt": "one single empty clear glass bottle with a narrow neck and a cork, standing, fully visible",
-      "seed": 20261128,
+      "seed": 20261129,
       "nicht": [
         "text",
         "letters",
@@ -720,7 +756,7 @@
       "wort": "Gurke",
       "set": "D",
       "prompt": "one single long dark green cucumber with small bumps, horizontal, side view, slightly cut at one end showing pale inside",
-      "seed": 20261132,
+      "seed": 20261134,
       "nicht": [
         "text",
         "letters",
@@ -875,6 +911,7 @@
       "wort": "Krone",
       "set": "D",
       "prompt": "a golden crown with five points and three round red jewels",
+      "seed": 20261128,
       "nicht": [
         "text",
         "letters",
@@ -917,8 +954,8 @@
       "id": "mond",
       "wort": "Mond",
       "set": "D",
-      "prompt": "a pale yellow crescent moon with two tiny stars next to it, soft grey outline",
-      "seed": 20261129,
+      "prompt": "one single pale yellow crescent moon with a soft grey outline, alone on empty white",
+      "seed": 20261131,
       "nicht": [
         "text",
         "letters",
@@ -929,9 +966,13 @@
         "planet",
         "earth",
         "clouds",
-        "banana"
+        "banana",
+        "night sky",
+        "dark background",
+        "circle",
+        "disc"
       ],
-      "hinweis": "Neu 2026-12: blasse Sichel mit zwei kleinen Sternen und Umriss (ähnelte der Banane)"
+      "hinweis": "Neu 2026-12: blasse Sichel mit zwei kleinen Sternen und Umriss (ähnelte der Banane) Runde 2: ohne Sterne und Nachthimmel (Sterne im Prompt widersprachen 'stars' in nicht)."
     },
     {
       "id": "muetze",
@@ -1625,6 +1666,7 @@
       "wort": "Stern",
       "set": "E",
       "prompt": "one single yellow five-pointed star with a thin dark outline",
+      "seed": 20261129,
       "nicht": [
         "text",
         "letters",
