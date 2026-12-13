@@ -59,3 +59,14 @@ Geprüft wurden die 15 neu erzeugten Bilder aus Commit `a9ce3ac` im Vergleich zu
 
 Befehl für die lokale Sitzung (je 4 Kandidaten):
 `npm run bilder:erzeugen -- --ids tafel stern --ausgabe art/kandidaten --kandidaten 4`
+
+## Zweite Nachprüfung (2026-12-13): Stern und Tafel
+
+Geprüft wurde Commit `bc7b69c`; `npm run bilder:pruefen` meldet 120 von 120 Bildern gültig.
+
+| ID | Wort | Status | Bemerkung |
+|---|---|---|---|
+| stern | Stern | ✅ (Hinweis) | Fünf Zacken, kein Hexagramm mehr. Weiche Form mit blauem Schatten: Im Benennungstest darauf achten, ob Kinder „Seestern“ sagen. |
+| tafel | Tafel | ✅ | Frontal, grüne Fläche mit Holzrahmen und Ablage, ohne Boden und Wand, ohne Schrift. |
+
+**Stand:** Alle 15 beanstandeten Bilder sind ersetzt. Offene Hinweise für den Benennungstest betreffen Puppe (Gesicht), Glocke (an einem Ständer), Mond (grauer Hintergrund) und Stern (Seestern?).
