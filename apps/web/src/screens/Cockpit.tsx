@@ -4,6 +4,7 @@ import { demo } from '../demoData';
 import { useKlasse } from '../lerndetektive/hooks';
 import { t } from '../text';
 import { Beamer } from './cockpit/Beamer';
+import { ElternErgebnis } from './cockpit/ElternErgebnis';
 import { ProfilDruck } from './cockpit/ProfilDruck';
 import { Profile } from './cockpit/Profile';
 import { Steuerung } from './cockpit/Steuerung';
@@ -13,8 +14,10 @@ export function Cockpit({ client, onZurueck, onZumKind }: { client: ApiClient; o
   const [ansicht, setAnsicht] = useState<'steuern' | 'beamer' | 'profile'>('steuern');
   const [profilAlias, setProfilAlias] = useState<string | null>(null);
   const [druckAlias, setDruckAlias] = useState<string | null>(null);
+  const [elternAlias, setElternAlias] = useState<string | null>(null);
   const klasse = useKlasse(client);
 
+  if (__DEMO__ && elternAlias && klasse && klasse !== 'fehler') return <ElternErgebnis klasse={klasse} alias={elternAlias} onZurueck={() => setElternAlias(null)} />;
   if (druckAlias && klasse && klasse !== 'fehler') return <ProfilDruck klasse={klasse} alias={druckAlias} onZurueck={() => setDruckAlias(null)} />;
 
   return (
@@ -40,7 +43,7 @@ export function Cockpit({ client, onZurueck, onZumKind }: { client: ApiClient; o
       {klasse === null && <p className="hint">{t('kind.laedt.text')}</p>}
       {klasse && klasse !== 'fehler' && ansicht === 'steuern' && <Steuerung client={client} klasse={klasse} />}
       {klasse && klasse !== 'fehler' && ansicht === 'beamer' && <Beamer klasse={klasse} />}
-      {klasse && klasse !== 'fehler' && ansicht === 'profile' && <Profile klasse={klasse} alias={profilAlias} onAlias={setProfilAlias} onDruck={setDruckAlias} />}
+      {klasse && klasse !== 'fehler' && ansicht === 'profile' && <Profile klasse={klasse} alias={profilAlias} onAlias={setProfilAlias} onDruck={setDruckAlias} onEltern={setElternAlias} />}
 
       <p className="notice" role="note" data-testid="hinweis-lernbegleitung">
         {t('hinweis.lernbegleitung')}

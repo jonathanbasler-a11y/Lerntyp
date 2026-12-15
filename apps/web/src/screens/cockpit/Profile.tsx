@@ -18,7 +18,7 @@ export function indikatorZeilen(ereignisse: readonly EventEnvelope[]): { verhalt
 }
 
 /** Einzelprofile (01 §7.5): pro Alias Stärken-Karten, Lern-Superkraft und Indikatoren in Worten. */
-export function Profile({ klasse, alias, onAlias, onDruck }: { klasse: Klasse; alias: string | null; onAlias: (alias: string | null) => void; onDruck: (alias: string) => void }) {
+export function Profile({ klasse, alias, onAlias, onDruck, onEltern }: { klasse: Klasse; alias: string | null; onAlias: (alias: string | null) => void; onDruck: (alias: string) => void; onEltern?: (alias: string) => void }) {
   const setAlias = onAlias;
   const kinder = [...klasse.teilnehmer].sort((a, b) => Number(a.simuliert) - Number(b.simuliert) || a.alias.localeCompare(b.alias, 'de'));
 
@@ -26,6 +26,7 @@ export function Profile({ klasse, alias, onAlias, onDruck }: { klasse: Klasse; a
     const eigene = klasse.ereignisse.filter((e) => e.teilnehmer_alias === alias);
     const zeilen = indikatorZeilen(eigene);
     return (
+      <>
       <div data-testid="profil-ansicht" data-alias={alias}>
         <button type="button" className="btn btn-quiet" data-testid="profil-zurueck" onClick={() => setAlias(null)}>
           {t('cockpit.profil.zurueck_liste')}
@@ -50,6 +51,14 @@ export function Profile({ klasse, alias, onAlias, onDruck }: { klasse: Klasse; a
           {t('cockpit.profil.mitnehmen')}
         </button>
       </div>
+      {__DEMO__ && onEltern && (
+        <p className="eltern-start">
+          <button type="button" className="btn btn-secondary" data-testid="eltern-oeffnen" onClick={() => onEltern(alias)}>
+            {t('eltern.knopf')}
+          </button>
+        </p>
+      )}
+      </>
     );
   }
   return (
