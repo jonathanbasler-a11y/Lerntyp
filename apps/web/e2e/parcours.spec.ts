@@ -104,6 +104,70 @@ test('Ganze Hauptstunde: Lerndetektive, Parcours S1–S3, Lernprofil, „Fertig 
   expect(fremd).toEqual([]);
 });
 
+test('Prüfen: Vorlese-Knopf spielt den Ergebnissatz aus Bausteinen in Reihenfolge', async ({ page }) => {
+  test.setTimeout(240_000);
+  const mp3: string[] = [];
+  page.on('request', (r) => {
+    const m = /\/audio\/([a-z0-9-]+\.mp3)$/.exec(new URL(r.url()).pathname);
+    if (m?.[1]) mp3.push(m[1]);
+  });
+  await alsKind(page, SCHNELL);
+  await bisParcours(page);
+  await stationSpielen(page, 's1', {
+    ziel: 5,
+    zweimalFalsch: 2,
+    beiPruefen: async () => {
+      await page.waitForTimeout(300);
+      expect(mp3.filter((n) => n.startsWith('pc-zahl-') || n.startsWith('pc-pruefen-'))).toEqual([]); // kein Autoplay
+      await page.getByTestId('vorlesen').click();
+      // „Du hast 4 geschafft, du hattest 5 geplant.“: Bausteine in der Reihenfolge des Bildschirmtexts
+      // WebKit lädt Medien mit zwei Anfragen (erste Anfrage + Range-Anfrage): direkt aufeinanderfolgende
+      // Wiederholungen derselben Datei zählen als ein Abspielen.
+      const abgespielt = () =>
+        mp3.filter((n) => n.startsWith('pc-zahl-') || n.startsWith('pc-pruefen-')).filter((n, i, a) => i === 0 || a[i - 1] !== n);
+      await expect
+        .poll(abgespielt)
+        .toEqual(['pc-pruefen-ziel-anders-1.mp3', 'pc-zahl-4.mp3', 'pc-pruefen-ziel-anders-2.mp3', 'pc-zahl-5.mp3', 'pc-pruefen-ziel-anders-3.mp3']);
+    },
+  });
+});
+
+test('Station: Satz-Baukasten per Ziehen ergibt dieselbe Reihenfolge wie Tippen', async ({ page }) => {
+  test.setTimeout(240_000);
+  await alsKind(page, SCHNELL);
+  await bisParcours(page);
+  await stationSpielen(page, 's1');
+  await page.getByTestId('ziel-2').click();
+  await page.getByTestId('sicher-4').click();
+  const bau = await page.getByTestId('s2-bau').boundingBox();
+  const ziehe = async (i: number) => {
+    const b = (await page.getByTestId(`s2-block-${i}`).boundingBox())!;
+    await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(b.x + b.width / 2 + 20, b.y + b.height / 2 + 20, { steps: 3 });
+    await page.mouse.move(bau!.x + bau!.width / 2, bau!.y + bau!.height / 2, { steps: 8 });
+    await page.mouse.up();
+  };
+  for (const i of [2, 1, 0]) {
+    await ziehe(i);
+    await expect(page.getByTestId(`s2-block-${i}`)).toBeDisabled();
+  }
+  // Gezogene Reihenfolge = Tipp-Reihenfolge (vgl. nächster Test): gleicher Satz
+  await expect(page.getByTestId('s2-satz')).toHaveText('Im Garten bellt der Hund.');
+  // Ziehen ins Leere setzt nichts
+  await page.getByTestId('s2-neu').click();
+  const b0 = (await page.getByTestId('s2-block-0').boundingBox())!;
+  await page.mouse.move(b0.x + 10, b0.y + 10);
+  await page.mouse.down();
+  await page.mouse.move(b0.x + 10, 5, { steps: 6 });
+  await page.mouse.up();
+  await expect(page.getByTestId('s2-block-0')).toBeEnabled();
+  await expect(page.getByTestId('s2-gebaut')).toHaveCount(0);
+  // Tippen funktioniert weiter
+  await page.getByTestId('s2-block-0').click();
+  await expect(page.getByTestId('s2-block-0')).toBeDisabled();
+});
+
 test('Station: Tippen und Rückgängig im Satz-Baukasten, Bauplan-Auswahl, nie ein Fehler-Ton', async ({ page }) => {
   test.setTimeout(240_000);
   await alsKind(page, SCHNELL);

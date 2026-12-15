@@ -13,7 +13,7 @@ const STIL: Record<Art, { farbe: string; form: React.ReactNode }> = {
   art_und_weise: { farbe: '#7a6a2e', form: <path d="M3 16 A8 8 0 0 1 17 16 Z" /> },
 };
 
-export function SatzBlock({ art, text, onClick, disabled, testId, gewaehlt }: { art: Art; text: string; onClick?: () => void; disabled?: boolean; testId?: string; gewaehlt?: boolean }) {
+export function SatzBlock({ art, text, onClick, disabled, testId, gewaehlt, zieh }: { art: Art; text: string; onClick?: () => void; disabled?: boolean; testId?: string; gewaehlt?: boolean; zieh?: React.ButtonHTMLAttributes<HTMLButtonElement> }) {
   const stil = STIL[art];
   const inhalt = (
     <>
@@ -32,7 +32,7 @@ export function SatzBlock({ art, text, onClick, disabled, testId, gewaehlt }: { 
     );
   }
   return (
-    <button type="button" className="satz-block satz-block-knopf" style={stilWerte} data-art={art} data-testid={testId} disabled={disabled} aria-pressed={gewaehlt} onClick={onClick}>
+    <button type="button" className="satz-block satz-block-knopf" style={stilWerte} data-art={art} data-testid={testId} disabled={disabled} aria-pressed={gewaehlt} onClick={onClick} {...zieh}>
       {inhalt}
     </button>
   );

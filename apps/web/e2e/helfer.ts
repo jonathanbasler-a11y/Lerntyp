@@ -161,6 +161,8 @@ export interface StationsOptionen {
   strategien?: string[];
   /** Wird bei Aufgabe 1 aufgerufen, bevor sie beantwortet wird (z. B. für Screenshots). */
   bei1?: () => Promise<void>;
+  /** Wird auf dem Prüfen-Bildschirm aufgerufen, bevor Strategien gewählt werden. */
+  beiPruefen?: () => Promise<void>;
 }
 
 /** Eine Station von Planen bis „Was hat dir geholfen?“. */
@@ -215,6 +217,7 @@ export async function stationSpielen(page: Page, station: Station, opt: Stations
   const geschafft = opt.zweimalFalsch ? 4 : 5;
   await expect(page.getByTestId('pruefen-ergebnis')).toHaveText(geschafft >= (opt.ziel ?? 3) ? 'Du hast dein Ziel erreicht.' : `Du hast ${geschafft} geschafft, du hattest ${opt.ziel ?? 3} geplant.`);
   await expect(page.getByTestId('pruefen-fertig')).toBeDisabled();
+  if (opt.beiPruefen) await opt.beiPruefen();
   for (const s of opt.strategien ?? ['beispiele']) await page.getByTestId(`strategie-${s}`).click();
   await page.getByTestId('pruefen-fertig').click();
 }
